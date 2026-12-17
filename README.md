@@ -3,7 +3,7 @@
 A small static site that gives you a random topic to learn today.
 
 - **Quick bite / Deep dive.** Quick topics fit into 5–15 minutes, deep ones need an evening or more.
-- **Groups.** Productivity, Nutrition, Finance, History, Science, Psychology, VPN and General, plus **Random**, which draws from all groups. 20 quick and 20 deep topics per group (320 in total).
+- **Groups.** Productivity, Nutrition, Finance, History, Science, Psychology, VPN and General, plus **Random**, which draws from all groups. At least 20 quick and 20 deep topics per group; VPN has extra topics from the VPN engineer roadmap (376 in total).
 - **Mark as learned.** Learned topics stop coming up. You can restore them in the editor.
 - **Timer and stopwatch.** Switch between a 5/10/15-minute countdown (chime at the end) and a stopwatch; both have pause and reset.
 - **Editor** (pencil button or `#edit`). Add, rename, mark/restore, permanently delete topics, filter and search. Export and import the whole list as JSON, or reset to the defaults.
@@ -28,7 +28,7 @@ To change the **default** topics for everyone, edit `data/topics.json`. Each top
 { "id": "science-quick-01", "group": "science", "mode": "quick", "title": "Entropy" }
 ```
 
-Note: a browser that has already opened the site keeps its own saved copy. It picks up new defaults only after **Reset to defaults** in the editor (export first to keep your marks).
+New default topics reach browsers that already have a saved list automatically on the next visit. Learned marks are kept, and topics you deleted stay deleted. When you import a file, that list becomes authoritative: default topics missing from it are treated as deleted.
 
 ## Run locally
 

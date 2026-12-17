@@ -9,7 +9,29 @@ export function fromDefaults(defaults) {
     version: 1,
     groups: defaults.groups.map((g) => ({ ...g })),
     topics: defaults.topics.map((t) => ({ ...t, done: false })),
+    deleted: [],
   };
+}
+
+/**
+ * Add default topics (and groups) that appeared after this browser saved its copy.
+ * Topics the user deleted are remembered in state.deleted and never come back.
+ * Returns the number of topics added.
+ */
+export function mergeDefaults(state, defaults) {
+  if (!Array.isArray(state.deleted)) state.deleted = [];
+  for (const g of defaults.groups) {
+    if (!state.groups.some((x) => x.id === g.id)) state.groups.push({ ...g });
+  }
+  const have = new Set(state.topics.map((t) => t.id));
+  const gone = new Set(state.deleted);
+  let added = 0;
+  for (const t of defaults.topics) {
+    if (have.has(t.id) || gone.has(t.id)) continue;
+    state.topics.push({ ...t, done: false });
+    added += 1;
+  }
+  return added;
 }
 
 /** Topics that can still come up for this mode and group. */
@@ -59,7 +81,10 @@ export function updateTopic(state, id, patch) {
 export function deleteTopic(state, id) {
   const before = state.topics.length;
   state.topics = state.topics.filter((t) => t.id !== id);
-  return state.topics.length !== before;
+  if (state.topics.length === before) return false;
+  if (!Array.isArray(state.deleted)) state.deleted = [];
+  if (!state.deleted.includes(id)) state.deleted.push(id);
+  return true;
 }
 
 /** Validate an imported file. Returns a new state or throws with a readable message. */
@@ -74,7 +99,8 @@ export function parseImport(data, defaults) {
     : defaults.groups.map((g) => ({ ...g }));
   if (!groups.length) throw new Error("File has no valid groups");
 
-  const state = { version: 1, groups, topics: [] };
+  const deleted = Array.isArray(raw.deleted) ? raw.deleted.filter((id) => typeof id === "string") : [];
+  const state = { version: 1, groups, topics: [], deleted };
   const seen = new Set();
   raw.topics.forEach((t, i) => {
     if (!t || typeof t.title !== "string" || !t.title.trim()) throw new Error(`Topic #${i + 1} has no title`);
@@ -85,5 +111,10 @@ export function parseImport(data, defaults) {
     seen.add(id);
     state.topics.push({ id, group: t.group, mode: t.mode, title: t.title.trim(), done: Boolean(t.done) });
   });
+  // The imported list is authoritative: default topics missing from it count as deleted,
+  // so they are not merged back on the next load. Newer defaults still arrive later.
+  for (const t of defaults.topics) {
+    if (!seen.has(t.id) && !state.deleted.includes(t.id)) state.deleted.push(t.id);
+  }
   return state;
 }
