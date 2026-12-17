@@ -19,7 +19,7 @@ const el = (tag, props = {}, ...children) => {
 
 let defaults;
 let state;
-let prefs = { mode: "quick", group: RANDOM, minutes: 5, currentId: null };
+let prefs = { mode: "quick", group: RANDOM, minutes: 5, clock: "timer", currentId: null };
 
 /* ---------- storage ---------- */
 
@@ -89,6 +89,19 @@ function renderGroup() {
   );
 }
 
+/** Set the big title and shrink it until it fits the fixed two-line box. */
+function setTopicText(text) {
+  const topicEl = $("topic");
+  topicEl.textContent = text;
+  topicEl.style.fontSize = "";
+  const box = $("topic-box");
+  let size = parseFloat(getComputedStyle(topicEl).fontSize);
+  while (topicEl.offsetHeight > box.clientHeight && size > 18) {
+    size -= 2;
+    topicEl.style.fontSize = `${size}px`;
+  }
+}
+
 function currentTopic() {
   return state.topics.find((t) => t.id === prefs.currentId) || null;
 }
@@ -103,7 +116,7 @@ function renderStage() {
 
   if (fits) {
     $("stage-label").textContent = t.done ? "Learned" : "Today's lesson";
-    topicEl.textContent = t.title;
+    setTopicText(t.title);
     topicEl.classList.toggle("done", t.done);
     const g = groupById(t.group);
     meta.textContent = `${g ? `${g.emoji} ${g.name}` : t.group} · ${MODE_INFO[t.mode].label}`;
@@ -114,11 +127,11 @@ function renderStage() {
   $("done-btn").disabled = true;
   if (pool(state, prefs.mode, prefs.group).length === 0) {
     $("stage-label").textContent = "All done";
-    topicEl.textContent = "You've learned everything here 🎉";
+    setTopicText("You've learned everything here 🎉");
     meta.append("Pick another group, or ", el("a", { href: "#edit", textContent: "restore or add topics" }), ".");
   } else {
     $("stage-label").textContent = "Ready";
-    topicEl.textContent = "Spin for a topic";
+    setTopicText("Spin for a topic");
   }
 }
 
@@ -161,7 +174,7 @@ function spin() {
   const tick = () => {
     if (step >= steps) return finish();
     const t = candidates[Math.floor(Math.random() * candidates.length)];
-    $("topic").textContent = t.title;
+    setTopicText(t.title);
     step += 1;
     setTimeout(tick, 40 + step * step * 1.6);
   };
@@ -215,95 +228,162 @@ function bindGroupSelect() {
   });
 }
 
-/* ---------- timer ---------- */
+/* ---------- timer & stopwatch ---------- */
 
-const timer = { endAt: 0, remaining: 0, running: false, interval: null };
+const timer = { endAt: 0, remaining: 0, running: false };
+const stopwatch = { startAt: 0, elapsed: 0, running: false };
+let clockInterval = null;
 let audioCtx;
 
-function fmt(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+function fmt(totalSeconds) {
+  const s = Math.max(0, totalSeconds);
+  const h = Math.floor(s / 3600);
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-function renderTimer() {
-  const total = prefs.minutes * 60000;
-  const left = timer.running ? timer.endAt - Date.now() : timer.remaining;
-  $("timer-display").textContent = fmt(left);
-  $("timer-progress").style.width = `${(1 - left / total) * 100}%`;
-  $("timer-start").textContent = timer.running ? "Pause" : left < total && left > 0 ? "Resume" : "Start";
+const timerLeft = () => (timer.running ? timer.endAt - Date.now() : timer.remaining);
+const stopwatchElapsed = () => stopwatch.elapsed + (stopwatch.running ? Date.now() - stopwatch.startAt : 0);
+
+function renderClock() {
+  const isTimer = prefs.clock !== "stopwatch";
+  const box = $("timer-display").closest(".timer");
+  box.classList.toggle("is-stopwatch", !isTimer);
+  document.querySelectorAll(".clock-tab").forEach((b) => {
+    b.setAttribute("aria-selected", String(b.dataset.clock === prefs.clock));
+  });
   document.querySelectorAll(".preset").forEach((b) => {
     b.setAttribute("aria-checked", String(Number(b.dataset.min) === prefs.minutes));
     b.disabled = timer.running;
   });
-  document.title = timer.running ? `${fmt(left)} · Lesson of the Day` : "Lesson of the Day";
+
+  const total = prefs.minutes * 60000;
+  const left = timerLeft();
+  const elapsed = stopwatchElapsed();
+  if (isTimer) {
+    $("timer-display").textContent = fmt(Math.ceil(left / 1000));
+    $("timer-progress").style.width = `${(1 - left / total) * 100}%`;
+    $("timer-start").textContent = timer.running ? "Pause" : left < total && left > 0 ? "Resume" : "Start";
+  } else {
+    $("timer-display").textContent = fmt(Math.floor(elapsed / 1000));
+    $("timer-start").textContent = stopwatch.running ? "Pause" : elapsed > 0 ? "Resume" : "Start";
+  }
+
+  // Show whichever clock is running in the tab title, the selected one first.
+  if (isTimer && timer.running) document.title = `${fmt(Math.ceil(left / 1000))} · Lesson of the Day`;
+  else if (stopwatch.running) document.title = `${fmt(Math.floor(elapsed / 1000))} · Lesson of the Day`;
+  else if (timer.running) document.title = `${fmt(Math.ceil(left / 1000))} · Lesson of the Day`;
+  else document.title = "Lesson of the Day";
 }
 
 function chime() {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const now = audioCtx.currentTime;
-    [0, 0.35, 0.7].forEach((offset, i) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = [880, 1046.5, 1318.5][i];
-      gain.gain.setValueAtTime(0.0001, now + offset);
-      gain.gain.exponentialRampToValueAtTime(0.3, now + offset + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.6);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start(now + offset);
-      osc.stop(now + offset + 0.65);
+    const notes = [880, 1046.5, 1318.5];
+    // The three-note chime played twice (about 2.6 s in total).
+    [0, 1.3].forEach((round) => {
+      notes.forEach((freq, i) => {
+        const at = now + round + i * 0.35;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(0.3, at + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(at);
+        osc.stop(at + 0.65);
+      });
     });
   } catch { /* audio not available */ }
 }
 
-function tickTimer() {
-  if (timer.endAt - Date.now() <= 0) {
-    clearInterval(timer.interval);
+function syncInterval() {
+  const needed = timer.running || stopwatch.running;
+  if (needed && !clockInterval) clockInterval = setInterval(tick, 250);
+  if (!needed && clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+}
+
+function tick() {
+  if (timer.running && timer.endAt - Date.now() <= 0) {
     timer.running = false;
     timer.remaining = 0;
     $("timer-display").closest(".timer").classList.add("finished");
     chime();
     toast("Time's up!");
+    syncInterval();
   }
-  renderTimer();
+  renderClock();
+}
+
+function unlockAudio() {
+  // Create/resume the audio context on a user gesture so the end sound is allowed to play.
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch { /* audio not available */ }
 }
 
 function startPause() {
-  // Create/resume the audio context on a user gesture so the end sound is allowed to play.
-  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-
-  if (timer.running) {
-    timer.remaining = timer.endAt - Date.now();
-    timer.running = false;
-    clearInterval(timer.interval);
+  if (prefs.clock === "stopwatch") {
+    if (stopwatch.running) {
+      stopwatch.elapsed += Date.now() - stopwatch.startAt;
+      stopwatch.running = false;
+    } else {
+      stopwatch.startAt = Date.now();
+      stopwatch.running = true;
+    }
   } else {
-    if (timer.remaining <= 0) timer.remaining = prefs.minutes * 60000;
-    $("timer-display").closest(".timer").classList.remove("finished");
-    timer.endAt = Date.now() + timer.remaining;
-    timer.running = true;
-    timer.interval = setInterval(tickTimer, 250);
+    unlockAudio();
+    if (timer.running) {
+      timer.remaining = timer.endAt - Date.now();
+      timer.running = false;
+    } else {
+      if (timer.remaining <= 0) timer.remaining = prefs.minutes * 60000;
+      $("timer-display").closest(".timer").classList.remove("finished");
+      timer.endAt = Date.now() + timer.remaining;
+      timer.running = true;
+    }
   }
-  renderTimer();
+  syncInterval();
+  renderClock();
 }
 
 function resetTimer() {
-  clearInterval(timer.interval);
   timer.running = false;
   timer.remaining = prefs.minutes * 60000;
   $("timer-display").closest(".timer").classList.remove("finished");
-  renderTimer();
 }
 
-function bindTimer() {
+function reset() {
+  if (prefs.clock === "stopwatch") {
+    stopwatch.running = false;
+    stopwatch.elapsed = 0;
+  } else {
+    resetTimer();
+  }
+  syncInterval();
+  renderClock();
+}
+
+function bindClock() {
+  document.querySelectorAll(".clock-tab").forEach((b) => b.addEventListener("click", () => {
+    prefs.clock = b.dataset.clock;
+    savePrefs();
+    renderClock();
+  }));
   document.querySelectorAll(".preset").forEach((b) => b.addEventListener("click", () => {
     prefs.minutes = Number(b.dataset.min);
     savePrefs();
     resetTimer();
+    syncInterval();
+    renderClock();
   }));
   $("timer-start").addEventListener("click", startPause);
-  $("timer-reset").addEventListener("click", resetTimer);
+  $("timer-reset").addEventListener("click", reset);
 }
 
 /* ---------- editor ---------- */
@@ -465,6 +545,7 @@ async function init() {
   defaults = await res.json();
   state = load();
   if (![5, 10, 15].includes(prefs.minutes)) prefs.minutes = 5;
+  if (!["timer", "stopwatch"].includes(prefs.clock)) prefs.clock = "timer";
   timer.remaining = prefs.minutes * 60000;
 
   document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => {
@@ -475,16 +556,19 @@ async function init() {
   $("spin-btn").addEventListener("click", spin);
   $("done-btn").addEventListener("click", markDone);
   bindGroupSelect();
-  bindTimer();
+  bindClock();
   bindEditor();
 
   window.addEventListener("hashchange", route);
-  renderTimer();
+  const refit = () => setTopicText($("topic").textContent);
+  window.addEventListener("resize", refit);
+  document.fonts?.ready.then(refit);
+  renderClock();
   route();
 }
 
 init().catch((err) => {
   console.error(err);
-  $("topic").textContent = "Couldn't load topics";
+  setTopicText("Couldn't load topics");
   $("topic-meta").textContent = "Open the site through a web server (not as a local file).";
 });

@@ -13,7 +13,7 @@ jobs:
           BRANCH: ${{ github.head_ref }}
           REPO: ${{ github.repository }}
         run: git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" .
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm test
