@@ -7,7 +7,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch SHA-256 repositories yet, so clone with plain git.
+      - name: Checkout
+        env:
+          github.head_refANCH: ${{ github.head_ref }}
+          REPO: ${{ github.repository }}
+        run: git clone --depth 1 --branch "$github.head_refANCH" "https://github.com/$REPO.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22

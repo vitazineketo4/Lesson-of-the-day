@@ -18,7 +18,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch SHA-256 repositories yet, so clone with plain git.
+      - name: Checkout
+        env:
+          github.ref_nameANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: git clone --depth 1 --branch "$github.ref_nameANCH" "https://github.com/$REPO.git" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,7 +36,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch SHA-256 repositories yet, so clone with plain git.
+      - name: Checkout
+        env:
+          github.ref_nameANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: git clone --depth 1 --branch "$github.ref_nameANCH" "https://github.com/$REPO.git" .
       - name: Collect site files
         run: |
           mkdir _site
