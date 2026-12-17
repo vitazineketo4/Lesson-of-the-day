@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout can't fetch SHA-256 repositories yet, so clone with plain git.
+      - name: Checkout
+        env:
+          BRANCH: ${{ github.head_ref }}
+          REPO: ${{ github.repository }}
+        run: git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

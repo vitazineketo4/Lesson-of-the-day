@@ -1,0 +1,1967 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "productivity",
+   "name": "Productivity",
+   "emoji": "⚡"
+  },
+  {
+   "id": "nutrition",
+   "name": "Nutrition",
+   "emoji": "🥗"
+  },
+  {
+   "id": "finance",
+   "name": "Finance",
+   "emoji": "💰"
+  },
+  {
+   "id": "history",
+   "name": "History",
+   "emoji": "📜"
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "emoji": "🔬"
+  },
+  {
+   "id": "psychology",
+   "name": "Psychology",
+   "emoji": "🧠"
+  },
+  {
+   "id": "vpn",
+   "name": "VPN",
+   "emoji": "🛡️"
+  },
+  {
+   "id": "general",
+   "name": "General",
+   "emoji": "✦"
+  }
+ ],
+ "topics": [
+  {
+   "id": "productivity-quick-01",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The Pomodoro Technique"
+  },
+  {
+   "id": "productivity-quick-02",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The Eisenhower Matrix"
+  },
+  {
+   "id": "productivity-quick-03",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Parkinson's Law"
+  },
+  {
+   "id": "productivity-quick-04",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The two-minute rule"
+  },
+  {
+   "id": "productivity-quick-05",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Eat the frog"
+  },
+  {
+   "id": "productivity-quick-06",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Time blocking"
+  },
+  {
+   "id": "productivity-quick-07",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The Pareto principle (80/20 rule)"
+  },
+  {
+   "id": "productivity-quick-08",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Inbox zero"
+  },
+  {
+   "id": "productivity-quick-09",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Batching similar tasks"
+  },
+  {
+   "id": "productivity-quick-10",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The Zeigarnik effect"
+  },
+  {
+   "id": "productivity-quick-11",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Single-tasking vs multitasking"
+  },
+  {
+   "id": "productivity-quick-12",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The 5-second rule"
+  },
+  {
+   "id": "productivity-quick-13",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Weekly review"
+  },
+  {
+   "id": "productivity-quick-14",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "SMART goals"
+  },
+  {
+   "id": "productivity-quick-15",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Timeboxing meetings"
+  },
+  {
+   "id": "productivity-quick-16",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The Ivy Lee method"
+  },
+  {
+   "id": "productivity-quick-17",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Habit stacking"
+  },
+  {
+   "id": "productivity-quick-18",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Decision fatigue"
+  },
+  {
+   "id": "productivity-quick-19",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "Energy management vs time management"
+  },
+  {
+   "id": "productivity-quick-20",
+   "group": "productivity",
+   "mode": "quick",
+   "title": "The 'done list'"
+  },
+  {
+   "id": "productivity-deep-01",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Getting Things Done (GTD) system in full"
+  },
+  {
+   "id": "productivity-deep-02",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Building a second brain (PARA method)"
+  },
+  {
+   "id": "productivity-deep-03",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Deep Work: theory and practice"
+  },
+  {
+   "id": "productivity-deep-04",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "The Zettelkasten note-taking method"
+  },
+  {
+   "id": "productivity-deep-05",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "How habits form: cue, routine, reward"
+  },
+  {
+   "id": "productivity-deep-06",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "OKRs: how companies set goals"
+  },
+  {
+   "id": "productivity-deep-07",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Flow state: conditions and triggers"
+  },
+  {
+   "id": "productivity-deep-08",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "The science of procrastination"
+  },
+  {
+   "id": "productivity-deep-09",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Personal knowledge management tools compared"
+  },
+  {
+   "id": "productivity-deep-10",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Designing an ideal week"
+  },
+  {
+   "id": "productivity-deep-11",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Attention economy and digital minimalism"
+  },
+  {
+   "id": "productivity-deep-12",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Kanban for personal work"
+  },
+  {
+   "id": "productivity-deep-13",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Lean principles applied to personal life"
+  },
+  {
+   "id": "productivity-deep-14",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Spaced repetition and learning systems"
+  },
+  {
+   "id": "productivity-deep-15",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Writing a personal operating manual"
+  },
+  {
+   "id": "productivity-deep-16",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Remote work productivity research"
+  },
+  {
+   "id": "productivity-deep-17",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Sleep, chronotypes and peak performance"
+  },
+  {
+   "id": "productivity-deep-18",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Annual planning and life reviews"
+  },
+  {
+   "id": "productivity-deep-19",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "The history of time management ideas"
+  },
+  {
+   "id": "productivity-deep-20",
+   "group": "productivity",
+   "mode": "deep",
+   "title": "Building a sustainable morning routine"
+  },
+  {
+   "id": "nutrition-quick-01",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Macronutrients: protein, fat, carbs"
+  },
+  {
+   "id": "nutrition-quick-02",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "What is a calorie?"
+  },
+  {
+   "id": "nutrition-quick-03",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Glycemic index vs glycemic load"
+  },
+  {
+   "id": "nutrition-quick-04",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Fiber: soluble vs insoluble"
+  },
+  {
+   "id": "nutrition-quick-05",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Omega-3 vs omega-6 fats"
+  },
+  {
+   "id": "nutrition-quick-06",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "How to read a nutrition label"
+  },
+  {
+   "id": "nutrition-quick-07",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Hydration: how much water you need"
+  },
+  {
+   "id": "nutrition-quick-08",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Vitamin D basics"
+  },
+  {
+   "id": "nutrition-quick-09",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Complete vs incomplete proteins"
+  },
+  {
+   "id": "nutrition-quick-10",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Ultra-processed foods"
+  },
+  {
+   "id": "nutrition-quick-11",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Electrolytes"
+  },
+  {
+   "id": "nutrition-quick-12",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Caffeine half-life"
+  },
+  {
+   "id": "nutrition-quick-13",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Intermittent fasting basics"
+  },
+  {
+   "id": "nutrition-quick-14",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Antioxidants"
+  },
+  {
+   "id": "nutrition-quick-15",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Added sugars vs natural sugars"
+  },
+  {
+   "id": "nutrition-quick-16",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Probiotics vs prebiotics"
+  },
+  {
+   "id": "nutrition-quick-17",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Iron absorption and vitamin C"
+  },
+  {
+   "id": "nutrition-quick-18",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Satiety and the satiety index"
+  },
+  {
+   "id": "nutrition-quick-19",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Trans fats"
+  },
+  {
+   "id": "nutrition-quick-20",
+   "group": "nutrition",
+   "mode": "quick",
+   "title": "Basal metabolic rate (BMR)"
+  },
+  {
+   "id": "nutrition-deep-01",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "The gut microbiome and health"
+  },
+  {
+   "id": "nutrition-deep-02",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Ketogenic diet: mechanisms and evidence"
+  },
+  {
+   "id": "nutrition-deep-03",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "The Mediterranean diet research"
+  },
+  {
+   "id": "nutrition-deep-04",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "How insulin resistance develops"
+  },
+  {
+   "id": "nutrition-deep-05",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Protein needs across life stages"
+  },
+  {
+   "id": "nutrition-deep-06",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "The history of dietary guidelines"
+  },
+  {
+   "id": "nutrition-deep-07",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Micronutrient deficiencies worldwide"
+  },
+  {
+   "id": "nutrition-deep-08",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Nutrition science: why studies conflict"
+  },
+  {
+   "id": "nutrition-deep-09",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Food and inflammation"
+  },
+  {
+   "id": "nutrition-deep-10",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Plant-based diets: benefits and pitfalls"
+  },
+  {
+   "id": "nutrition-deep-11",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Sports nutrition and recovery"
+  },
+  {
+   "id": "nutrition-deep-12",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Metabolism and weight regulation"
+  },
+  {
+   "id": "nutrition-deep-13",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Fermented foods across cultures"
+  },
+  {
+   "id": "nutrition-deep-14",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Blue Zones and longevity diets"
+  },
+  {
+   "id": "nutrition-deep-15",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Food additives and regulation"
+  },
+  {
+   "id": "nutrition-deep-16",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Nutrition and mental health"
+  },
+  {
+   "id": "nutrition-deep-17",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Cholesterol: myths and evidence"
+  },
+  {
+   "id": "nutrition-deep-18",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Meal timing and circadian rhythm"
+  },
+  {
+   "id": "nutrition-deep-19",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Supplements: what actually works"
+  },
+  {
+   "id": "nutrition-deep-20",
+   "group": "nutrition",
+   "mode": "deep",
+   "title": "Childhood nutrition and development"
+  },
+  {
+   "id": "finance-quick-01",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Compound interest"
+  },
+  {
+   "id": "finance-quick-02",
+   "group": "finance",
+   "mode": "quick",
+   "title": "The rule of 72"
+  },
+  {
+   "id": "finance-quick-03",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Emergency fund"
+  },
+  {
+   "id": "finance-quick-04",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Inflation"
+  },
+  {
+   "id": "finance-quick-05",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Index funds"
+  },
+  {
+   "id": "finance-quick-06",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Diversification"
+  },
+  {
+   "id": "finance-quick-07",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Dollar-cost averaging"
+  },
+  {
+   "id": "finance-quick-08",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Credit score basics"
+  },
+  {
+   "id": "finance-quick-09",
+   "group": "finance",
+   "mode": "quick",
+   "title": "The 50/30/20 budget"
+  },
+  {
+   "id": "finance-quick-10",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Expense ratio"
+  },
+  {
+   "id": "finance-quick-11",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Opportunity cost"
+  },
+  {
+   "id": "finance-quick-12",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Liquidity"
+  },
+  {
+   "id": "finance-quick-13",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Net worth"
+  },
+  {
+   "id": "finance-quick-14",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Bonds vs stocks"
+  },
+  {
+   "id": "finance-quick-15",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Good debt vs bad debt"
+  },
+  {
+   "id": "finance-quick-16",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Sinking funds"
+  },
+  {
+   "id": "finance-quick-17",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Lifestyle inflation"
+  },
+  {
+   "id": "finance-quick-18",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Assets vs liabilities"
+  },
+  {
+   "id": "finance-quick-19",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Pay yourself first"
+  },
+  {
+   "id": "finance-quick-20",
+   "group": "finance",
+   "mode": "quick",
+   "title": "Risk tolerance"
+  },
+  {
+   "id": "finance-deep-01",
+   "group": "finance",
+   "mode": "deep",
+   "title": "How the stock market works"
+  },
+  {
+   "id": "finance-deep-02",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Building a personal investment portfolio"
+  },
+  {
+   "id": "finance-deep-03",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Retirement planning strategies"
+  },
+  {
+   "id": "finance-deep-04",
+   "group": "finance",
+   "mode": "deep",
+   "title": "The FIRE movement"
+  },
+  {
+   "id": "finance-deep-05",
+   "group": "finance",
+   "mode": "deep",
+   "title": "How central banks set interest rates"
+  },
+  {
+   "id": "finance-deep-06",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Real estate investing fundamentals"
+  },
+  {
+   "id": "finance-deep-07",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Behavioral finance and investor biases"
+  },
+  {
+   "id": "finance-deep-08",
+   "group": "finance",
+   "mode": "deep",
+   "title": "The 2008 financial crisis"
+  },
+  {
+   "id": "finance-deep-09",
+   "group": "finance",
+   "mode": "deep",
+   "title": "How taxes affect investing"
+  },
+  {
+   "id": "finance-deep-10",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Asset allocation by age"
+  },
+  {
+   "id": "finance-deep-11",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Cryptocurrency: technology and risks"
+  },
+  {
+   "id": "finance-deep-12",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Reading a company's financial statements"
+  },
+  {
+   "id": "finance-deep-13",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Passive vs active investing debate"
+  },
+  {
+   "id": "finance-deep-14",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Insurance: what you really need"
+  },
+  {
+   "id": "finance-deep-15",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Building multiple income streams"
+  },
+  {
+   "id": "finance-deep-16",
+   "group": "finance",
+   "mode": "deep",
+   "title": "The history of money"
+  },
+  {
+   "id": "finance-deep-17",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Hyperinflation case studies"
+  },
+  {
+   "id": "finance-deep-18",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Value investing principles"
+  },
+  {
+   "id": "finance-deep-19",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Personal finance for freelancers"
+  },
+  {
+   "id": "finance-deep-20",
+   "group": "finance",
+   "mode": "deep",
+   "title": "Negotiating salary and compensation"
+  },
+  {
+   "id": "history-quick-01",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Rosetta Stone"
+  },
+  {
+   "id": "history-quick-02",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Library of Alexandria"
+  },
+  {
+   "id": "history-quick-03",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Magna Carta"
+  },
+  {
+   "id": "history-quick-04",
+   "group": "history",
+   "mode": "quick",
+   "title": "The printing press"
+  },
+  {
+   "id": "history-quick-05",
+   "group": "history",
+   "mode": "quick",
+   "title": "The fall of the Berlin Wall"
+  },
+  {
+   "id": "history-quick-06",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Silk Road"
+  },
+  {
+   "id": "history-quick-07",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Black Death"
+  },
+  {
+   "id": "history-quick-08",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Great Fire of London"
+  },
+  {
+   "id": "history-quick-09",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Battle of Hastings"
+  },
+  {
+   "id": "history-quick-10",
+   "group": "history",
+   "mode": "quick",
+   "title": "The invention of the telegraph"
+  },
+  {
+   "id": "history-quick-11",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Cuban Missile Crisis"
+  },
+  {
+   "id": "history-quick-12",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Moon landing"
+  },
+  {
+   "id": "history-quick-13",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Trojan Horse legend"
+  },
+  {
+   "id": "history-quick-14",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Terracotta Army"
+  },
+  {
+   "id": "history-quick-15",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Tulip Mania"
+  },
+  {
+   "id": "history-quick-16",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Titanic"
+  },
+  {
+   "id": "history-quick-17",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Code of Hammurabi"
+  },
+  {
+   "id": "history-quick-18",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Panama Canal"
+  },
+  {
+   "id": "history-quick-19",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Hanseatic League"
+  },
+  {
+   "id": "history-quick-20",
+   "group": "history",
+   "mode": "quick",
+   "title": "The Domesday Book"
+  },
+  {
+   "id": "history-deep-01",
+   "group": "history",
+   "mode": "deep",
+   "title": "The rise and fall of the Roman Empire"
+  },
+  {
+   "id": "history-deep-02",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Industrial Revolution"
+  },
+  {
+   "id": "history-deep-03",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Mongol Empire"
+  },
+  {
+   "id": "history-deep-04",
+   "group": "history",
+   "mode": "deep",
+   "title": "The French Revolution"
+  },
+  {
+   "id": "history-deep-05",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Cold War"
+  },
+  {
+   "id": "history-deep-06",
+   "group": "history",
+   "mode": "deep",
+   "title": "Ancient Egypt: daily life and beliefs"
+  },
+  {
+   "id": "history-deep-07",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Renaissance"
+  },
+  {
+   "id": "history-deep-08",
+   "group": "history",
+   "mode": "deep",
+   "title": "World War I: causes and consequences"
+  },
+  {
+   "id": "history-deep-09",
+   "group": "history",
+   "mode": "deep",
+   "title": "World War II: the turning points"
+  },
+  {
+   "id": "history-deep-10",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Age of Exploration"
+  },
+  {
+   "id": "history-deep-11",
+   "group": "history",
+   "mode": "deep",
+   "title": "The history of democracy"
+  },
+  {
+   "id": "history-deep-12",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Ottoman Empire"
+  },
+  {
+   "id": "history-deep-13",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Meiji Restoration in Japan"
+  },
+  {
+   "id": "history-deep-14",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Russian Revolution"
+  },
+  {
+   "id": "history-deep-15",
+   "group": "history",
+   "mode": "deep",
+   "title": "The history of the internet"
+  },
+  {
+   "id": "history-deep-16",
+   "group": "history",
+   "mode": "deep",
+   "title": "Colonialism and decolonization"
+  },
+  {
+   "id": "history-deep-17",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Byzantine Empire"
+  },
+  {
+   "id": "history-deep-18",
+   "group": "history",
+   "mode": "deep",
+   "title": "The Space Race"
+  },
+  {
+   "id": "history-deep-19",
+   "group": "history",
+   "mode": "deep",
+   "title": "Ancient Greece and its legacy"
+  },
+  {
+   "id": "history-deep-20",
+   "group": "history",
+   "mode": "deep",
+   "title": "The history of medicine"
+  },
+  {
+   "id": "science-quick-01",
+   "group": "science",
+   "mode": "quick",
+   "title": "Entropy"
+  },
+  {
+   "id": "science-quick-02",
+   "group": "science",
+   "mode": "quick",
+   "title": "The Doppler effect"
+  },
+  {
+   "id": "science-quick-03",
+   "group": "science",
+   "mode": "quick",
+   "title": "Photosynthesis"
+  },
+  {
+   "id": "science-quick-04",
+   "group": "science",
+   "mode": "quick",
+   "title": "DNA replication"
+  },
+  {
+   "id": "science-quick-05",
+   "group": "science",
+   "mode": "quick",
+   "title": "Plate tectonics"
+  },
+  {
+   "id": "science-quick-06",
+   "group": "science",
+   "mode": "quick",
+   "title": "The placebo effect"
+  },
+  {
+   "id": "science-quick-07",
+   "group": "science",
+   "mode": "quick",
+   "title": "Half-life of radioactive elements"
+  },
+  {
+   "id": "science-quick-08",
+   "group": "science",
+   "mode": "quick",
+   "title": "Black holes"
+  },
+  {
+   "id": "science-quick-09",
+   "group": "science",
+   "mode": "quick",
+   "title": "The speed of light"
+  },
+  {
+   "id": "science-quick-10",
+   "group": "science",
+   "mode": "quick",
+   "title": "CRISPR"
+  },
+  {
+   "id": "science-quick-11",
+   "group": "science",
+   "mode": "quick",
+   "title": "Vaccines: how they work"
+  },
+  {
+   "id": "science-quick-12",
+   "group": "science",
+   "mode": "quick",
+   "title": "The greenhouse effect"
+  },
+  {
+   "id": "science-quick-13",
+   "group": "science",
+   "mode": "quick",
+   "title": "Newton's three laws"
+  },
+  {
+   "id": "science-quick-14",
+   "group": "science",
+   "mode": "quick",
+   "title": "Antibiotic resistance"
+  },
+  {
+   "id": "science-quick-15",
+   "group": "science",
+   "mode": "quick",
+   "title": "How blood carries oxygen"
+  },
+  {
+   "id": "science-quick-16",
+   "group": "science",
+   "mode": "quick",
+   "title": "pH scale"
+  },
+  {
+   "id": "science-quick-17",
+   "group": "science",
+   "mode": "quick",
+   "title": "Neuroplasticity"
+  },
+  {
+   "id": "science-quick-18",
+   "group": "science",
+   "mode": "quick",
+   "title": "The scientific method"
+  },
+  {
+   "id": "science-quick-19",
+   "group": "science",
+   "mode": "quick",
+   "title": "Dark matter"
+  },
+  {
+   "id": "science-quick-20",
+   "group": "science",
+   "mode": "quick",
+   "title": "Circadian rhythm"
+  },
+  {
+   "id": "science-deep-01",
+   "group": "science",
+   "mode": "deep",
+   "title": "Quantum mechanics for beginners"
+  },
+  {
+   "id": "science-deep-02",
+   "group": "science",
+   "mode": "deep",
+   "title": "The theory of evolution"
+  },
+  {
+   "id": "science-deep-03",
+   "group": "science",
+   "mode": "deep",
+   "title": "General relativity"
+  },
+  {
+   "id": "science-deep-04",
+   "group": "science",
+   "mode": "deep",
+   "title": "Climate change: the science"
+  },
+  {
+   "id": "science-deep-05",
+   "group": "science",
+   "mode": "deep",
+   "title": "The human immune system"
+  },
+  {
+   "id": "science-deep-06",
+   "group": "science",
+   "mode": "deep",
+   "title": "How the brain works"
+  },
+  {
+   "id": "science-deep-07",
+   "group": "science",
+   "mode": "deep",
+   "title": "The origin of the universe"
+  },
+  {
+   "id": "science-deep-08",
+   "group": "science",
+   "mode": "deep",
+   "title": "Genetics and heredity"
+  },
+  {
+   "id": "science-deep-09",
+   "group": "science",
+   "mode": "deep",
+   "title": "Artificial intelligence: how it works"
+  },
+  {
+   "id": "science-deep-10",
+   "group": "science",
+   "mode": "deep",
+   "title": "The periodic table and chemistry basics"
+  },
+  {
+   "id": "science-deep-11",
+   "group": "science",
+   "mode": "deep",
+   "title": "Particle physics and the Standard Model"
+  },
+  {
+   "id": "science-deep-12",
+   "group": "science",
+   "mode": "deep",
+   "title": "Ocean ecosystems"
+  },
+  {
+   "id": "science-deep-13",
+   "group": "science",
+   "mode": "deep",
+   "title": "Nuclear energy: fission and fusion"
+  },
+  {
+   "id": "science-deep-14",
+   "group": "science",
+   "mode": "deep",
+   "title": "The history of vaccines"
+  },
+  {
+   "id": "science-deep-15",
+   "group": "science",
+   "mode": "deep",
+   "title": "Stem cells and regenerative medicine"
+  },
+  {
+   "id": "science-deep-16",
+   "group": "science",
+   "mode": "deep",
+   "title": "Exoplanets and the search for life"
+  },
+  {
+   "id": "science-deep-17",
+   "group": "science",
+   "mode": "deep",
+   "title": "The human microbiome"
+  },
+  {
+   "id": "science-deep-18",
+   "group": "science",
+   "mode": "deep",
+   "title": "Materials science"
+  },
+  {
+   "id": "science-deep-19",
+   "group": "science",
+   "mode": "deep",
+   "title": "Earthquakes and volcanoes"
+  },
+  {
+   "id": "science-deep-20",
+   "group": "science",
+   "mode": "deep",
+   "title": "The future of renewable energy"
+  },
+  {
+   "id": "psychology-quick-01",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Confirmation bias"
+  },
+  {
+   "id": "psychology-quick-02",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The Dunning-Kruger effect"
+  },
+  {
+   "id": "psychology-quick-03",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Cognitive dissonance"
+  },
+  {
+   "id": "psychology-quick-04",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The halo effect"
+  },
+  {
+   "id": "psychology-quick-05",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Anchoring bias"
+  },
+  {
+   "id": "psychology-quick-06",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Maslow's hierarchy of needs"
+  },
+  {
+   "id": "psychology-quick-07",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Impostor syndrome"
+  },
+  {
+   "id": "psychology-quick-08",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The spotlight effect"
+  },
+  {
+   "id": "psychology-quick-09",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Learned helplessness"
+  },
+  {
+   "id": "psychology-quick-10",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Growth vs fixed mindset"
+  },
+  {
+   "id": "psychology-quick-11",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The bystander effect"
+  },
+  {
+   "id": "psychology-quick-12",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Loss aversion"
+  },
+  {
+   "id": "psychology-quick-13",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Sunk cost fallacy"
+  },
+  {
+   "id": "psychology-quick-14",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The peak-end rule"
+  },
+  {
+   "id": "psychology-quick-15",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Classical conditioning"
+  },
+  {
+   "id": "psychology-quick-16",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Social proof"
+  },
+  {
+   "id": "psychology-quick-17",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The Baader-Meinhof phenomenon"
+  },
+  {
+   "id": "psychology-quick-18",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Hedonic adaptation"
+  },
+  {
+   "id": "psychology-quick-19",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "The paradox of choice"
+  },
+  {
+   "id": "psychology-quick-20",
+   "group": "psychology",
+   "mode": "quick",
+   "title": "Emotional granularity"
+  },
+  {
+   "id": "psychology-deep-01",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Cognitive behavioral therapy (CBT)"
+  },
+  {
+   "id": "psychology-deep-02",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Attachment theory"
+  },
+  {
+   "id": "psychology-deep-03",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Thinking, fast and slow: System 1 and 2"
+  },
+  {
+   "id": "psychology-deep-04",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "The psychology of motivation"
+  },
+  {
+   "id": "psychology-deep-05",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Personality models: Big Five"
+  },
+  {
+   "id": "psychology-deep-06",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Stress and the nervous system"
+  },
+  {
+   "id": "psychology-deep-07",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Memory: how we remember and forget"
+  },
+  {
+   "id": "psychology-deep-08",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Positive psychology"
+  },
+  {
+   "id": "psychology-deep-09",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "The psychology of persuasion"
+  },
+  {
+   "id": "psychology-deep-10",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Emotional intelligence"
+  },
+  {
+   "id": "psychology-deep-11",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Developmental psychology stages"
+  },
+  {
+   "id": "psychology-deep-12",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "The replication crisis in psychology"
+  },
+  {
+   "id": "psychology-deep-13",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Behavioral economics"
+  },
+  {
+   "id": "psychology-deep-14",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "The psychology of habits"
+  },
+  {
+   "id": "psychology-deep-15",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Mindfulness and meditation research"
+  },
+  {
+   "id": "psychology-deep-16",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Social psychology classic experiments"
+  },
+  {
+   "id": "psychology-deep-17",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Anxiety: causes and treatments"
+  },
+  {
+   "id": "psychology-deep-18",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Decision-making under uncertainty"
+  },
+  {
+   "id": "psychology-deep-19",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "Resilience and post-traumatic growth"
+  },
+  {
+   "id": "psychology-deep-20",
+   "group": "psychology",
+   "mode": "deep",
+   "title": "The psychology of happiness"
+  },
+  {
+   "id": "vpn-quick-01",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "What is a VPN?"
+  },
+  {
+   "id": "vpn-quick-02",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "What an IP address reveals"
+  },
+  {
+   "id": "vpn-quick-03",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Encryption in transit"
+  },
+  {
+   "id": "vpn-quick-04",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "VPN protocols overview"
+  },
+  {
+   "id": "vpn-quick-05",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "What is a kill switch?"
+  },
+  {
+   "id": "vpn-quick-06",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "DNS leaks"
+  },
+  {
+   "id": "vpn-quick-07",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Split tunneling"
+  },
+  {
+   "id": "vpn-quick-08",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "No-logs policy"
+  },
+  {
+   "id": "vpn-quick-09",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Public Wi-Fi risks"
+  },
+  {
+   "id": "vpn-quick-10",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "VPN vs proxy"
+  },
+  {
+   "id": "vpn-quick-11",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "WireGuard basics"
+  },
+  {
+   "id": "vpn-quick-12",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "OpenVPN basics"
+  },
+  {
+   "id": "vpn-quick-13",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "What is HTTPS?"
+  },
+  {
+   "id": "vpn-quick-14",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Port forwarding"
+  },
+  {
+   "id": "vpn-quick-15",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "What is NAT?"
+  },
+  {
+   "id": "vpn-quick-16",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "VPN and streaming geo-blocking"
+  },
+  {
+   "id": "vpn-quick-17",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Multi-hop (double VPN)"
+  },
+  {
+   "id": "vpn-quick-18",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "IPv6 leaks"
+  },
+  {
+   "id": "vpn-quick-19",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "VPN on routers"
+  },
+  {
+   "id": "vpn-quick-20",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Obfuscated servers"
+  },
+  {
+   "id": "vpn-deep-01",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "How VPN tunneling works under the hood"
+  },
+  {
+   "id": "vpn-deep-02",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Setting up your own VPN server on a VPS"
+  },
+  {
+   "id": "vpn-deep-03",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "WireGuard: design and cryptography"
+  },
+  {
+   "id": "vpn-deep-04",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Comparing VPN providers: how to evaluate"
+  },
+  {
+   "id": "vpn-deep-05",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Internet censorship and circumvention tools"
+  },
+  {
+   "id": "vpn-deep-06",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Tor vs VPN: threat models"
+  },
+  {
+   "id": "vpn-deep-07",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "TLS and public key infrastructure"
+  },
+  {
+   "id": "vpn-deep-08",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Building a home network with a VPN"
+  },
+  {
+   "id": "vpn-deep-09",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Corporate VPNs and zero trust networking"
+  },
+  {
+   "id": "vpn-deep-10",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Deep packet inspection and how to avoid it"
+  },
+  {
+   "id": "vpn-deep-11",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "The legal landscape of VPNs worldwide"
+  },
+  {
+   "id": "vpn-deep-12",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Threat modeling for personal privacy"
+  },
+  {
+   "id": "vpn-deep-13",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Shadowsocks, V2Ray and modern proxies"
+  },
+  {
+   "id": "vpn-deep-14",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "DNS privacy: DoH and DoT"
+  },
+  {
+   "id": "vpn-deep-15",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Network security fundamentals"
+  },
+  {
+   "id": "vpn-deep-16",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Self-hosting with Docker and reverse proxies"
+  },
+  {
+   "id": "vpn-deep-17",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Mobile VPNs and battery trade-offs"
+  },
+  {
+   "id": "vpn-deep-18",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Firewalls and iptables basics"
+  },
+  {
+   "id": "vpn-deep-19",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Mesh VPNs: Tailscale and similar"
+  },
+  {
+   "id": "vpn-deep-20",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Auditing a VPN for leaks"
+  },
+  {
+   "id": "general-quick-01",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to tie basic knots"
+  },
+  {
+   "id": "general-quick-02",
+   "group": "general",
+   "mode": "quick",
+   "title": "The Feynman technique"
+  },
+  {
+   "id": "general-quick-03",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to give a good compliment"
+  },
+  {
+   "id": "general-quick-04",
+   "group": "general",
+   "mode": "quick",
+   "title": "Active listening"
+  },
+  {
+   "id": "general-quick-05",
+   "group": "general",
+   "mode": "quick",
+   "title": "The basics of first aid"
+  },
+  {
+   "id": "general-quick-06",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to read faster"
+  },
+  {
+   "id": "general-quick-07",
+   "group": "general",
+   "mode": "quick",
+   "title": "Morse code"
+  },
+  {
+   "id": "general-quick-08",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to make a decision matrix"
+  },
+  {
+   "id": "general-quick-09",
+   "group": "general",
+   "mode": "quick",
+   "title": "Basic home tool kit"
+  },
+  {
+   "id": "general-quick-10",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to write a clear email"
+  },
+  {
+   "id": "general-quick-11",
+   "group": "general",
+   "mode": "quick",
+   "title": "The Socratic method"
+  },
+  {
+   "id": "general-quick-12",
+   "group": "general",
+   "mode": "quick",
+   "title": "Memory palace technique"
+  },
+  {
+   "id": "general-quick-13",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to fall asleep faster"
+  },
+  {
+   "id": "general-quick-14",
+   "group": "general",
+   "mode": "quick",
+   "title": "Mental models"
+  },
+  {
+   "id": "general-quick-15",
+   "group": "general",
+   "mode": "quick",
+   "title": "Stoicism in one idea"
+  },
+  {
+   "id": "general-quick-16",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to brew good coffee"
+  },
+  {
+   "id": "general-quick-17",
+   "group": "general",
+   "mode": "quick",
+   "title": "Basic negotiation tactics"
+  },
+  {
+   "id": "general-quick-18",
+   "group": "general",
+   "mode": "quick",
+   "title": "Proper posture at a desk"
+  },
+  {
+   "id": "general-quick-19",
+   "group": "general",
+   "mode": "quick",
+   "title": "How to fix a leaking faucet"
+  },
+  {
+   "id": "general-quick-20",
+   "group": "general",
+   "mode": "quick",
+   "title": "Small talk techniques"
+  },
+  {
+   "id": "general-deep-01",
+   "group": "general",
+   "mode": "deep",
+   "title": "Learning a new language effectively"
+  },
+  {
+   "id": "general-deep-02",
+   "group": "general",
+   "mode": "deep",
+   "title": "Public speaking mastery"
+  },
+  {
+   "id": "general-deep-03",
+   "group": "general",
+   "mode": "deep",
+   "title": "Critical thinking and logic"
+  },
+  {
+   "id": "general-deep-04",
+   "group": "general",
+   "mode": "deep",
+   "title": "The basics of law everyone should know"
+  },
+  {
+   "id": "general-deep-05",
+   "group": "general",
+   "mode": "deep",
+   "title": "Philosophy: major schools of thought"
+  },
+  {
+   "id": "general-deep-06",
+   "group": "general",
+   "mode": "deep",
+   "title": "Cooking fundamentals"
+  },
+  {
+   "id": "general-deep-07",
+   "group": "general",
+   "mode": "deep",
+   "title": "How to write well"
+  },
+  {
+   "id": "general-deep-08",
+   "group": "general",
+   "mode": "deep",
+   "title": "Basic car maintenance"
+  },
+  {
+   "id": "general-deep-09",
+   "group": "general",
+   "mode": "deep",
+   "title": "Personal safety and self-defense"
+  },
+  {
+   "id": "general-deep-10",
+   "group": "general",
+   "mode": "deep",
+   "title": "Mastering a musical instrument"
+  },
+  {
+   "id": "general-deep-11",
+   "group": "general",
+   "mode": "deep",
+   "title": "Photography fundamentals"
+  },
+  {
+   "id": "general-deep-12",
+   "group": "general",
+   "mode": "deep",
+   "title": "Gardening and growing food"
+  },
+  {
+   "id": "general-deep-13",
+   "group": "general",
+   "mode": "deep",
+   "title": "Negotiation: principles and practice"
+  },
+  {
+   "id": "general-deep-14",
+   "group": "general",
+   "mode": "deep",
+   "title": "Building strong relationships"
+  },
+  {
+   "id": "general-deep-15",
+   "group": "general",
+   "mode": "deep",
+   "title": "Effective parenting research"
+  },
+  {
+   "id": "general-deep-16",
+   "group": "general",
+   "mode": "deep",
+   "title": "Minimalism as a lifestyle"
+  },
+  {
+   "id": "general-deep-17",
+   "group": "general",
+   "mode": "deep",
+   "title": "Home renovation basics"
+  },
+  {
+   "id": "general-deep-18",
+   "group": "general",
+   "mode": "deep",
+   "title": "Travel planning and hacking"
+  },
+  {
+   "id": "general-deep-19",
+   "group": "general",
+   "mode": "deep",
+   "title": "Introduction to programming"
+  },
+  {
+   "id": "general-deep-20",
+   "group": "general",
+   "mode": "deep",
+   "title": "Writing your own life story"
+  }
+ ]
+}
