@@ -1,5 +1,5 @@
 import {
-  RANDOM, fromDefaults, pool, pick, addTopic, updateTopic, deleteTopic, parseImport,
+  RANDOM, fromDefaults, mergeDefaults, pool, pick, addTopic, updateTopic, deleteTopic, parseImport,
 } from "./store.js";
 
 const DATA_KEY = "lotd.data.v1";
@@ -544,6 +544,11 @@ async function init() {
   const res = await fetch("data/topics.json");
   defaults = await res.json();
   state = load();
+  const added = mergeDefaults(state, defaults);
+  if (added) {
+    save();
+    toast(`${added} new topics added`);
+  }
   if (![5, 10, 15].includes(prefs.minutes)) prefs.minutes = 5;
   if (!["timer", "stopwatch"].includes(prefs.clock)) prefs.clock = "timer";
   timer.remaining = prefs.minutes * 60000;

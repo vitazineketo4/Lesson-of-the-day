@@ -1962,6 +1962,342 @@
    "group": "general",
    "mode": "deep",
    "title": "Writing your own life story"
+  },
+  {
+   "id": "vpn-quick-21",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "MTU and MSS clamping"
+  },
+  {
+   "id": "vpn-quick-22",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "TCP handshake, RST and keepalive"
+  },
+  {
+   "id": "vpn-quick-23",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Policy routing with ip rule"
+  },
+  {
+   "id": "vpn-quick-24",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "conntrack: connection tracking in Linux"
+  },
+  {
+   "id": "vpn-quick-25",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "BBR congestion control"
+  },
+  {
+   "id": "vpn-quick-26",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "SSH keys and basic server hardening"
+  },
+  {
+   "id": "vpn-quick-27",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "TLS 1.3 ClientHello and SNI"
+  },
+  {
+   "id": "vpn-quick-28",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "ALPN in TLS"
+  },
+  {
+   "id": "vpn-quick-29",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "AEAD ciphers: AES-GCM vs ChaCha20-Poly1305"
+  },
+  {
+   "id": "vpn-quick-30",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "X25519 key exchange"
+  },
+  {
+   "id": "vpn-quick-31",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Post-quantum crypto: ML-KEM and ML-DSA"
+  },
+  {
+   "id": "vpn-quick-32",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "TLS fingerprints: JA3 and JA4"
+  },
+  {
+   "id": "vpn-quick-33",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "uTLS and browser fingerprint mimicry"
+  },
+  {
+   "id": "vpn-quick-34",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "The VLESS protocol"
+  },
+  {
+   "id": "vpn-quick-35",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "XTLS Vision flow"
+  },
+  {
+   "id": "vpn-quick-36",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Reality: borrowing a real site's TLS handshake"
+  },
+  {
+   "id": "vpn-quick-37",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "XHTTP transport modes"
+  },
+  {
+   "id": "vpn-quick-38",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Active probing of proxy servers"
+  },
+  {
+   "id": "vpn-quick-39",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "ClientHello fragmentation against DPI"
+  },
+  {
+   "id": "vpn-quick-40",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Why two-hop VPN cascades exist"
+  },
+  {
+   "id": "vpn-quick-41",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "SNI-based L4 proxying with nginx stream"
+  },
+  {
+   "id": "vpn-quick-42",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Ansible Vault for secrets"
+  },
+  {
+   "id": "vpn-quick-43",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Diagnosing a connection layer by layer"
+  },
+  {
+   "id": "vpn-quick-44",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Timing requests with curl -w"
+  },
+  {
+   "id": "vpn-quick-45",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Simulating bad networks with tc netem"
+  },
+  {
+   "id": "vpn-quick-46",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Why VPN exit nodes block outbound SMTP"
+  },
+  {
+   "id": "vpn-quick-47",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Subscription links in VPN clients"
+  },
+  {
+   "id": "vpn-quick-48",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "Hysteria2 and TUIC: proxies over QUIC"
+  },
+  {
+   "id": "vpn-quick-49",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "AmneziaWG: obfuscated WireGuard"
+  },
+  {
+   "id": "vpn-quick-50",
+   "group": "vpn",
+   "mode": "quick",
+   "title": "IKEv2/IPsec basics"
+  },
+  {
+   "id": "vpn-deep-21",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "The Linux networking stack: interfaces, routing, netfilter"
+  },
+  {
+   "id": "vpn-deep-22",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Building a default-drop firewall with nftables"
+  },
+  {
+   "id": "vpn-deep-23",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "TLS 1.3 handshake step by step"
+  },
+  {
+   "id": "vpn-deep-24",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Applied cryptography for VPN engineers"
+  },
+  {
+   "id": "vpn-deep-25",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Xray-core architecture: inbounds, outbounds, routing"
+  },
+  {
+   "id": "vpn-deep-26",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "VLESS + Reality + XHTTP: how the stack fits together"
+  },
+  {
+   "id": "vpn-deep-27",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "sing-box vs Xray: comparing proxy cores"
+  },
+  {
+   "id": "vpn-deep-28",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Blocking methods: IP, SNI, signatures and traffic statistics"
+  },
+  {
+   "id": "vpn-deep-29",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Detecting fully encrypted traffic (USENIX Security 2023)"
+  },
+  {
+   "id": "vpn-deep-30",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Client-side DPI bypass: zapret and ByeDPI"
+  },
+  {
+   "id": "vpn-deep-31",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Designing a VPN cascade and its threat model"
+  },
+  {
+   "id": "vpn-deep-32",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Choosing hosting for VPN nodes: AS, peering, abuse policy"
+  },
+  {
+   "id": "vpn-deep-33",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Infrastructure as code for VPN nodes with Ansible"
+  },
+  {
+   "id": "vpn-deep-34",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Provisioning servers with Terraform or OpenTofu"
+  },
+  {
+   "id": "vpn-deep-35",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Multi-server VPN panels: 3x-ui nodes and Remnawave"
+  },
+  {
+   "id": "vpn-deep-36",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "BGP and anycast fundamentals"
+  },
+  {
+   "id": "vpn-deep-37",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Monitoring VPN servers with Prometheus and Grafana"
+  },
+  {
+   "id": "vpn-deep-38",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Writing a VPN connectivity diagnostics script"
+  },
+  {
+   "id": "vpn-deep-39",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Censorship measurement with OONI"
+  },
+  {
+   "id": "vpn-deep-40",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "SRE for VPN services: SLOs, incidents, postmortems"
+  },
+  {
+   "id": "vpn-deep-41",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Securing a VPN service: key rotation, updates, minimal logs"
+  },
+  {
+   "id": "vpn-deep-42",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "VPN regulation in Russia: 149-FZ and 2026 changes"
+  },
+  {
+   "id": "vpn-deep-43",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Running a VPN service: billing, Telegram bots, unit economics"
+  },
+  {
+   "id": "vpn-deep-44",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Runbooks for IP blocks, protocol blocks and key leaks"
+  },
+  {
+   "id": "vpn-deep-45",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Embedding a proxy core in mobile apps"
+  },
+  {
+   "id": "vpn-deep-46",
+   "group": "vpn",
+   "mode": "deep",
+   "title": "Reading the Reality source code in Xray-core"
   }
  ]
 }
