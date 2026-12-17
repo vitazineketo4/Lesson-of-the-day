@@ -128,7 +128,7 @@ function renderStage() {
   if (pool(state, prefs.mode, prefs.group).length === 0) {
     $("stage-label").textContent = "All done";
     setTopicText("You've learned everything here 🎉");
-    meta.append("Pick another group, or ", el("a", { href: "#edit", textContent: "restore or add topics" }), ".");
+    meta.append("Pick another group or ", el("a", { href: "#edit", textContent: "edit topics" }), ".");
   } else {
     $("stage-label").textContent = "Ready";
     setTopicText("Spin for a topic");
