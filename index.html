@@ -62,13 +62,13 @@
         <button type="button" role="tab" class="clock-tab" data-clock="stopwatch" aria-selected="false">Stopwatch</button>
       </div>
       <div class="timer-presets" role="radiogroup" aria-label="Timer length">
-        <button type="button" role="radio" class="preset" data-min="5">5 min</button>
+        <button type="button" role="radio" class="preset" data-min="4">4 min</button>
         <button type="button" role="radio" class="preset" data-min="10">10 min</button>
         <button type="button" role="radio" class="preset" data-min="15">15 min</button>
       </div>
       <div class="timer-row">
-        <span class="timer-display" id="timer-display" role="timer">05:00</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="timer-start">Start</button>
+        <span class="timer-display" id="timer-display" role="timer">04:00</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="timer-start" data-state="start"><span data-label="start">Start</span><span data-label="pause">Pause</span><span data-label="resume">Resume</span></button>
         <button type="button" class="btn btn-ghost btn-sm" id="timer-reset">Reset</button>
       </div>
       <div class="timer-bar" aria-hidden="true"><span id="timer-progress"></span></div>

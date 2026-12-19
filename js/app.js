@@ -19,7 +19,7 @@ const el = (tag, props = {}, ...children) => {
 
 let defaults;
 let state;
-let prefs = { mode: "quick", group: RANDOM, minutes: 5, clock: "timer", currentId: null };
+let prefs = { mode: "quick", group: RANDOM, minutes: 4, clock: "timer", currentId: null };
 
 /* ---------- storage ---------- */
 
@@ -231,7 +231,7 @@ function bindGroupSelect() {
 /* ---------- timer & stopwatch ---------- */
 
 const timer = { endAt: 0, remaining: 0, running: false };
-const stopwatch = { startAt: 0, elapsed: 0, running: false };
+const stopwatch = { startAt: 0, elapsed: 0, running: false, beepedMinutes: 0 };
 let clockInterval = null;
 let audioCtx;
 
@@ -241,6 +241,15 @@ function fmt(totalSeconds) {
   const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+/** Same as fmt, but without leading zeros (4:59, 0:07, 1:02:03): used in the tab title. */
+function fmtShort(totalSeconds) {
+  const s = Math.max(0, totalSeconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
 const timerLeft = () => (timer.running ? timer.endAt - Date.now() : timer.remaining);
@@ -264,16 +273,16 @@ function renderClock() {
   if (isTimer) {
     $("timer-display").textContent = fmt(Math.ceil(left / 1000));
     $("timer-progress").style.width = `${(1 - left / total) * 100}%`;
-    $("timer-start").textContent = timer.running ? "Pause" : left < total && left > 0 ? "Resume" : "Start";
+    $("timer-start").dataset.state = timer.running ? "pause" : left < total && left > 0 ? "resume" : "start";
   } else {
     $("timer-display").textContent = fmt(Math.floor(elapsed / 1000));
-    $("timer-start").textContent = stopwatch.running ? "Pause" : elapsed > 0 ? "Resume" : "Start";
+    $("timer-start").dataset.state = stopwatch.running ? "pause" : elapsed > 0 ? "resume" : "start";
   }
 
   // Show whichever clock is running in the tab title, the selected one first.
-  if (isTimer && timer.running) document.title = `${fmt(Math.ceil(left / 1000))} · Lesson of the Day`;
-  else if (stopwatch.running) document.title = `${fmt(Math.floor(elapsed / 1000))} · Lesson of the Day`;
-  else if (timer.running) document.title = `${fmt(Math.ceil(left / 1000))} · Lesson of the Day`;
+  if (isTimer && timer.running) document.title = `${fmtShort(Math.ceil(left / 1000))} · Lesson of the Day`;
+  else if (stopwatch.running) document.title = `${fmtShort(Math.floor(elapsed / 1000))} · Lesson of the Day`;
+  else if (timer.running) document.title = `${fmtShort(Math.ceil(left / 1000))} · Lesson of the Day`;
   else document.title = "Lesson of the Day";
 }
 
@@ -301,6 +310,24 @@ function chime() {
   } catch { /* audio not available */ }
 }
 
+/** A short single beep: marks each full minute on the stopwatch. */
+function beep() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const at = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 1046.5;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(0.25, at + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.18);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(at);
+    osc.stop(at + 0.2);
+  } catch { /* audio not available */ }
+}
+
 function syncInterval() {
   const needed = timer.running || stopwatch.running;
   if (needed && !clockInterval) clockInterval = setInterval(tick, 250);
@@ -316,11 +343,18 @@ function tick() {
     toast("Time's up!");
     syncInterval();
   }
+  if (stopwatch.running) {
+    const minutes = Math.floor(stopwatchElapsed() / 60000);
+    if (minutes > stopwatch.beepedMinutes) {
+      stopwatch.beepedMinutes = minutes;
+      beep();
+    }
+  }
   renderClock();
 }
 
 function unlockAudio() {
-  // Create/resume the audio context on a user gesture so the end sound is allowed to play.
+  // Create/resume the audio context on a user gesture so the timer and stopwatch sounds are allowed to play.
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
@@ -328,6 +362,7 @@ function unlockAudio() {
 }
 
 function startPause() {
+  unlockAudio();
   if (prefs.clock === "stopwatch") {
     if (stopwatch.running) {
       stopwatch.elapsed += Date.now() - stopwatch.startAt;
@@ -337,7 +372,6 @@ function startPause() {
       stopwatch.running = true;
     }
   } else {
-    unlockAudio();
     if (timer.running) {
       timer.remaining = timer.endAt - Date.now();
       timer.running = false;
@@ -362,6 +396,7 @@ function reset() {
   if (prefs.clock === "stopwatch") {
     stopwatch.running = false;
     stopwatch.elapsed = 0;
+    stopwatch.beepedMinutes = 0;
   } else {
     resetTimer();
   }
@@ -549,7 +584,7 @@ async function init() {
     save();
     toast(`${added} new topics added`);
   }
-  if (![5, 10, 15].includes(prefs.minutes)) prefs.minutes = 5;
+  if (![4, 10, 15].includes(prefs.minutes)) prefs.minutes = 4;
   if (!["timer", "stopwatch"].includes(prefs.clock)) prefs.clock = "timer";
   timer.remaining = prefs.minutes * 60000;
 
