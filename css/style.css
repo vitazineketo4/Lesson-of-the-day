@@ -141,7 +141,7 @@ a { color: inherit; }
 
 /* Timer */
 .timer {
-  margin: 48px auto 0; width: 320px; max-width: 100%;
+  margin: 48px auto 0; width: 360px; max-width: 100%;
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel);
 }
@@ -160,7 +160,14 @@ a { color: inherit; }
 .preset[aria-checked="true"] { color: var(--text); border-color: var(--accent); background: rgba(201, 123, 74, .15); }
 .preset:disabled { cursor: default; opacity: .5; }
 .timer-row { display: flex; align-items: center; gap: 10px; }
-.timer-display { font-weight: 600; font-size: 28px; letter-spacing: -0.02em; width: 140px; text-align: center; font-variant-numeric: tabular-nums; }
+/* All three labels share one grid cell, so the button is always as wide as the longest one
+   and the row doesn't shift when Start / Pause / Resume swap. */
+#timer-start { display: inline-grid; place-items: center; }
+#timer-start > span { grid-area: 1 / 1; visibility: hidden; }
+#timer-start[data-state="start"] > [data-label="start"],
+#timer-start[data-state="pause"] > [data-label="pause"],
+#timer-start[data-state="resume"] > [data-label="resume"] { visibility: visible; }
+.timer-display { font-weight: 600; font-size: 28px; letter-spacing: -0.02em; width: 128px; text-align: center; font-variant-numeric: tabular-nums; }
 .timer.finished .timer-display { color: var(--accent); animation: pulse 1s ease-in-out 3; }
 .timer-bar { width: 100%; height: 3px; background: var(--faint); border-radius: 3px; overflow: hidden; }
 .timer-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
@@ -221,6 +228,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 2px 
   .actions { gap: 8px; }
   .actions .btn:not(.btn-icon) { padding: 11px 16px; font-size: 13px; }
   .timer { padding: 18px 14px; }
+  .timer-row { gap: 6px; }
   .timer-display { font-size: 24px; width: 108px; }
   .topic-row { flex-wrap: wrap; }
   .topic-row input.title { flex-basis: 100%; }

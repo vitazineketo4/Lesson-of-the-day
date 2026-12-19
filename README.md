@@ -5,7 +5,7 @@ A small static site that gives you a random topic to learn today.
 - **Quick bite / Deep dive.** Quick topics fit into 5–15 minutes, deep ones need an evening or more.
 - **Groups.** Productivity, Nutrition, Finance, History, Science, Psychology, VPN and General, plus **Random**, which draws from all groups. At least 20 quick and 20 deep topics per group; VPN has extra topics from the VPN engineer roadmap (376 in total).
 - **Mark as learned.** Learned topics stop coming up. You can restore them in the editor.
-- **Timer and stopwatch.** Switch between a 5/10/15-minute countdown (chime at the end) and a stopwatch; both have pause and reset.
+- **Timer and stopwatch.** Switch between a 4/10/15-minute countdown (chime at the end) and a stopwatch (short beep every full minute); both have pause and reset. The tab title shows the running time.
 - **Editor** (pencil button or `#edit`). Add, rename, mark/restore, permanently delete topics, filter and search. Export and import the whole list as JSON, or reset to the defaults.
 
 Everything runs in the browser. Your edits and learned marks are saved in `localStorage`, so they stay on that device and browser. Use Export/Import to move them elsewhere or keep a backup.
