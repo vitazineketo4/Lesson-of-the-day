@@ -19,6 +19,7 @@ const el = (tag, props = {}, ...children) => {
 
 let defaults;
 let state;
+let spinning = false;
 let prefs = { mode: "quick", group: RANDOM, minutes: 4, clock: "timer", currentId: null };
 
 /* ---------- storage ---------- */
@@ -107,6 +108,7 @@ function currentTopic() {
 }
 
 function renderStage() {
+  if (spinning) return; // the spin owns the stage until it stops, then renders the result
   const t = currentTopic();
   const fits = t && t.mode === prefs.mode && (prefs.group === RANDOM || t.group === prefs.group);
   const topicEl = $("topic");
@@ -141,9 +143,9 @@ function renderMain() {
   renderStage();
 }
 
-let spinning = false;
 function spin() {
   if (spinning) return;
+  unlockAudio();
   const final = pick(state, prefs.mode, prefs.group, prefs.currentId);
   if (!final) {
     prefs.currentId = null;
@@ -159,6 +161,7 @@ function spin() {
     prefs.currentId = final.id;
     savePrefs();
     renderStage();
+    landSound();
   };
   const candidates = pool(state, prefs.mode, prefs.group);
   if (reduce || candidates.length < 2) return finish();
@@ -168,6 +171,7 @@ function spin() {
   $("done-btn").disabled = true;
   $("stage-label").textContent = "Spinning…";
   $("topic-meta").textContent = "";
+  $("topic").classList.remove("done"); // the previous topic may have been learned
   $("topic").classList.add("spinning");
   let step = 0;
   const steps = 14;
@@ -175,6 +179,7 @@ function spin() {
     if (step >= steps) return finish();
     const t = candidates[Math.floor(Math.random() * candidates.length)];
     setTopicText(t.title);
+    tickSound();
     step += 1;
     setTimeout(tick, 40 + step * step * 1.6);
   };
@@ -286,46 +291,47 @@ function renderClock() {
   else document.title = "Lesson of the Day";
 }
 
-function chime() {
+/** Play one note with a quick attack and a fade-out. `delay` and `length` are in seconds. */
+function note(freq, { delay = 0, attack = 0.01, length, volume, type = "sine" }) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const now = audioCtx.currentTime;
-    const notes = [880, 1046.5, 1318.5];
-    // The three-note chime played twice (about 2.6 s in total).
-    [0, 1.3].forEach((round) => {
-      notes.forEach((freq, i) => {
-        const at = now + round + i * 0.35;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, at);
-        gain.gain.exponentialRampToValueAtTime(0.3, at + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.6);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(at);
-        osc.stop(at + 0.65);
-      });
-    });
+    const at = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(at);
+    osc.stop(at + length + 0.05);
   } catch { /* audio not available */ }
+}
+
+/** Timer finished: a three-note chime played twice (about 2.6 s in total). */
+function chime() {
+  [0, 1.3].forEach((round) => {
+    [880, 1046.5, 1318.5].forEach((freq, i) => {
+      note(freq, { delay: round + i * 0.35, attack: 0.02, length: 0.6, volume: 0.3 });
+    });
+  });
 }
 
 /** A short single beep: marks each full minute on the stopwatch. */
 function beep() {
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const at = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = 1046.5;
-    gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(0.25, at + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.18);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(at);
-    osc.stop(at + 0.2);
-  } catch { /* audio not available */ }
+  note(1046.5, { length: 0.18, volume: 0.25 });
+}
+
+/** A dry click for every topic that flashes by during a spin, like a prize wheel. */
+function tickSound() {
+  note(720, { attack: 0.002, length: 0.045, volume: 0.15, type: "triangle" });
+}
+
+/** Two soft rising notes when the spin stops on a topic. */
+function landSound() {
+  note(523.25, { length: 0.22, volume: 0.16 });
+  note(783.99, { delay: 0.1, length: 0.4, volume: 0.16 });
 }
 
 function syncInterval() {
@@ -354,7 +360,7 @@ function tick() {
 }
 
 function unlockAudio() {
-  // Create/resume the audio context on a user gesture so the timer and stopwatch sounds are allowed to play.
+  // Create/resume the audio context on a user gesture so later sounds are allowed to play.
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();

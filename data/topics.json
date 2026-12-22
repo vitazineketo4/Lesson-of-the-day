@@ -40,6 +40,16 @@
    "id": "general",
    "name": "General",
    "emoji": "✦"
+  },
+  {
+   "id": "art",
+   "name": "Art",
+   "emoji": "🎨"
+  },
+  {
+   "id": "technology",
+   "name": "Technology & AI",
+   "emoji": "🤖"
   }
  ],
  "topics": [
@@ -2298,6 +2308,606 @@
    "group": "vpn",
    "mode": "deep",
    "title": "Reading the Reality source code in Xray-core"
+  },
+  {
+   "id": "art-quick-01",
+   "group": "art",
+   "mode": "quick",
+   "title": "The Mona Lisa: why it is so famous"
+  },
+  {
+   "id": "art-quick-02",
+   "group": "art",
+   "mode": "quick",
+   "title": "The golden ratio in art"
+  },
+  {
+   "id": "art-quick-03",
+   "group": "art",
+   "mode": "quick",
+   "title": "Chiaroscuro: painting with light and shadow"
+  },
+  {
+   "id": "art-quick-04",
+   "group": "art",
+   "mode": "quick",
+   "title": "Linear perspective"
+  },
+  {
+   "id": "art-quick-05",
+   "group": "art",
+   "mode": "quick",
+   "title": "The color wheel and color harmony"
+  },
+  {
+   "id": "art-quick-06",
+   "group": "art",
+   "mode": "quick",
+   "title": "Van Gogh's The Starry Night"
+  },
+  {
+   "id": "art-quick-07",
+   "group": "art",
+   "mode": "quick",
+   "title": "Hokusai's The Great Wave"
+  },
+  {
+   "id": "art-quick-08",
+   "group": "art",
+   "mode": "quick",
+   "title": "Duchamp's Fountain and the readymade"
+  },
+  {
+   "id": "art-quick-09",
+   "group": "art",
+   "mode": "quick",
+   "title": "Pointillism: pictures made of dots"
+  },
+  {
+   "id": "art-quick-10",
+   "group": "art",
+   "mode": "quick",
+   "title": "Banksy and street art"
+  },
+  {
+   "id": "art-quick-11",
+   "group": "art",
+   "mode": "quick",
+   "title": "The rule of thirds in composition"
+  },
+  {
+   "id": "art-quick-12",
+   "group": "art",
+   "mode": "quick",
+   "title": "Picasso's Guernica"
+  },
+  {
+   "id": "art-quick-13",
+   "group": "art",
+   "mode": "quick",
+   "title": "Trompe-l'œil: art that tricks the eye"
+  },
+  {
+   "id": "art-quick-14",
+   "group": "art",
+   "mode": "quick",
+   "title": "Fresco painting"
+  },
+  {
+   "id": "art-quick-15",
+   "group": "art",
+   "mode": "quick",
+   "title": "Kintsugi: the art of golden repair"
+  },
+  {
+   "id": "art-quick-16",
+   "group": "art",
+   "mode": "quick",
+   "title": "Andy Warhol and Pop Art"
+  },
+  {
+   "id": "art-quick-17",
+   "group": "art",
+   "mode": "quick",
+   "title": "Michelangelo's David"
+  },
+  {
+   "id": "art-quick-18",
+   "group": "art",
+   "mode": "quick",
+   "title": "Vermeer's Girl with a Pearl Earring"
+  },
+  {
+   "id": "art-quick-19",
+   "group": "art",
+   "mode": "quick",
+   "title": "Art Nouveau in five minutes"
+  },
+  {
+   "id": "art-quick-20",
+   "group": "art",
+   "mode": "quick",
+   "title": "How to look at a painting"
+  },
+  {
+   "id": "art-deep-01",
+   "group": "art",
+   "mode": "deep",
+   "title": "Impressionism: how it changed painting"
+  },
+  {
+   "id": "art-deep-02",
+   "group": "art",
+   "mode": "deep",
+   "title": "The Italian Renaissance masters"
+  },
+  {
+   "id": "art-deep-03",
+   "group": "art",
+   "mode": "deep",
+   "title": "Baroque art and Caravaggio"
+  },
+  {
+   "id": "art-deep-04",
+   "group": "art",
+   "mode": "deep",
+   "title": "Cubism and the birth of modern art"
+  },
+  {
+   "id": "art-deep-05",
+   "group": "art",
+   "mode": "deep",
+   "title": "Surrealism: Dalí, Magritte and dreams"
+  },
+  {
+   "id": "art-deep-06",
+   "group": "art",
+   "mode": "deep",
+   "title": "The Bauhaus and modern design"
+  },
+  {
+   "id": "art-deep-07",
+   "group": "art",
+   "mode": "deep",
+   "title": "Abstract Expressionism: Pollock and Rothko"
+  },
+  {
+   "id": "art-deep-08",
+   "group": "art",
+   "mode": "deep",
+   "title": "The Russian avant-garde: Malevich and Kandinsky"
+  },
+  {
+   "id": "art-deep-09",
+   "group": "art",
+   "mode": "deep",
+   "title": "A short history of architecture styles"
+  },
+  {
+   "id": "art-deep-10",
+   "group": "art",
+   "mode": "deep",
+   "title": "Gothic cathedrals"
+  },
+  {
+   "id": "art-deep-11",
+   "group": "art",
+   "mode": "deep",
+   "title": "Japanese woodblock prints (ukiyo-e)"
+  },
+  {
+   "id": "art-deep-12",
+   "group": "art",
+   "mode": "deep",
+   "title": "Islamic art and geometric patterns"
+  },
+  {
+   "id": "art-deep-13",
+   "group": "art",
+   "mode": "deep",
+   "title": "African art and its influence on modernism"
+  },
+  {
+   "id": "art-deep-14",
+   "group": "art",
+   "mode": "deep",
+   "title": "The history of photography as art"
+  },
+  {
+   "id": "art-deep-15",
+   "group": "art",
+   "mode": "deep",
+   "title": "Film language: how directors tell stories"
+  },
+  {
+   "id": "art-deep-16",
+   "group": "art",
+   "mode": "deep",
+   "title": "Classical music: from Bach to Stravinsky"
+  },
+  {
+   "id": "art-deep-17",
+   "group": "art",
+   "mode": "deep",
+   "title": "The history of jazz"
+  },
+  {
+   "id": "art-deep-18",
+   "group": "art",
+   "mode": "deep",
+   "title": "Drawing fundamentals"
+  },
+  {
+   "id": "art-deep-19",
+   "group": "art",
+   "mode": "deep",
+   "title": "How the art market works"
+  },
+  {
+   "id": "art-deep-20",
+   "group": "art",
+   "mode": "deep",
+   "title": "Conceptual and contemporary art explained"
+  },
+  {
+   "id": "technology-quick-01",
+   "group": "technology",
+   "mode": "quick",
+   "title": "What a large language model is"
+  },
+  {
+   "id": "technology-quick-02",
+   "group": "technology",
+   "mode": "quick",
+   "title": "What a neural network is"
+  },
+  {
+   "id": "technology-quick-03",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Tokens and context windows"
+  },
+  {
+   "id": "technology-quick-04",
+   "group": "technology",
+   "mode": "quick",
+   "title": "AI hallucinations: why models make things up"
+  },
+  {
+   "id": "technology-quick-05",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How to write a good prompt"
+  },
+  {
+   "id": "technology-quick-06",
+   "group": "technology",
+   "mode": "quick",
+   "title": "The Turing test"
+  },
+  {
+   "id": "technology-quick-07",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Machine learning vs deep learning"
+  },
+  {
+   "id": "technology-quick-08",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Supervised, unsupervised and reinforcement learning"
+  },
+  {
+   "id": "technology-quick-09",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Embeddings: turning meaning into numbers"
+  },
+  {
+   "id": "technology-quick-10",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Retrieval-augmented generation (RAG)"
+  },
+  {
+   "id": "technology-quick-11",
+   "group": "technology",
+   "mode": "quick",
+   "title": "What AI agents are"
+  },
+  {
+   "id": "technology-quick-12",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Training vs inference"
+  },
+  {
+   "id": "technology-quick-13",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Overfitting"
+  },
+  {
+   "id": "technology-quick-14",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Bias in AI systems"
+  },
+  {
+   "id": "technology-quick-15",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How to spot a deepfake"
+  },
+  {
+   "id": "technology-quick-16",
+   "group": "technology",
+   "mode": "quick",
+   "title": "AlphaGo and move 37"
+  },
+  {
+   "id": "technology-quick-17",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Why AI runs on GPUs"
+  },
+  {
+   "id": "technology-quick-18",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Open-weight vs closed AI models"
+  },
+  {
+   "id": "technology-quick-19",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How a transistor works"
+  },
+  {
+   "id": "technology-quick-20",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Moore's law"
+  },
+  {
+   "id": "technology-quick-21",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How GPS finds your location"
+  },
+  {
+   "id": "technology-quick-22",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How QR codes work"
+  },
+  {
+   "id": "technology-quick-23",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How public-key encryption works"
+  },
+  {
+   "id": "technology-quick-24",
+   "group": "technology",
+   "mode": "quick",
+   "title": "What an API is"
+  },
+  {
+   "id": "technology-quick-25",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How a touchscreen works"
+  },
+  {
+   "id": "technology-quick-26",
+   "group": "technology",
+   "mode": "quick",
+   "title": "Binary and why computers use it"
+  },
+  {
+   "id": "technology-quick-27",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How solid-state drives store data"
+  },
+  {
+   "id": "technology-quick-28",
+   "group": "technology",
+   "mode": "quick",
+   "title": "What cloud computing really is"
+  },
+  {
+   "id": "technology-quick-29",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How passkeys replace passwords"
+  },
+  {
+   "id": "technology-quick-30",
+   "group": "technology",
+   "mode": "quick",
+   "title": "How noise-cancelling headphones work"
+  },
+  {
+   "id": "technology-deep-01",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How transformers and attention work"
+  },
+  {
+   "id": "technology-deep-02",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How large language models are trained"
+  },
+  {
+   "id": "technology-deep-03",
+   "group": "technology",
+   "mode": "deep",
+   "title": "The history of AI: from Dartmouth to ChatGPT"
+  },
+  {
+   "id": "technology-deep-04",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Neural networks and backpropagation step by step"
+  },
+  {
+   "id": "technology-deep-05",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How diffusion models generate images"
+  },
+  {
+   "id": "technology-deep-06",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Prompt engineering in practice"
+  },
+  {
+   "id": "technology-deep-07",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Building an AI agent with tools"
+  },
+  {
+   "id": "technology-deep-08",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Fine-tuning vs RAG vs prompting"
+  },
+  {
+   "id": "technology-deep-09",
+   "group": "technology",
+   "mode": "deep",
+   "title": "AI safety and the alignment problem"
+  },
+  {
+   "id": "technology-deep-10",
+   "group": "technology",
+   "mode": "deep",
+   "title": "AI regulation around the world"
+  },
+  {
+   "id": "technology-deep-11",
+   "group": "technology",
+   "mode": "deep",
+   "title": "AI and the future of work"
+  },
+  {
+   "id": "technology-deep-12",
+   "group": "technology",
+   "mode": "deep",
+   "title": "AI and copyright"
+  },
+  {
+   "id": "technology-deep-13",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How to evaluate AI models: benchmarks and limits"
+  },
+  {
+   "id": "technology-deep-14",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Running AI models on your own computer"
+  },
+  {
+   "id": "technology-deep-15",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Reinforcement learning: from games to robots"
+  },
+  {
+   "id": "technology-deep-16",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Computer vision: how machines see"
+  },
+  {
+   "id": "technology-deep-17",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How recommendation algorithms work"
+  },
+  {
+   "id": "technology-deep-18",
+   "group": "technology",
+   "mode": "deep",
+   "title": "AI in medicine"
+  },
+  {
+   "id": "technology-deep-19",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How computer chips are made"
+  },
+  {
+   "id": "technology-deep-20",
+   "group": "technology",
+   "mode": "deep",
+   "title": "How an operating system works"
+  },
+  {
+   "id": "technology-deep-21",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Databases: SQL and NoSQL"
+  },
+  {
+   "id": "technology-deep-22",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Cybersecurity fundamentals"
+  },
+  {
+   "id": "technology-deep-23",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Blockchain beyond the hype"
+  },
+  {
+   "id": "technology-deep-24",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Quantum computing"
+  },
+  {
+   "id": "technology-deep-25",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Robotics: sensing, planning, moving"
+  },
+  {
+   "id": "technology-deep-26",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Self-driving cars: how they work"
+  },
+  {
+   "id": "technology-deep-27",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Battery technology and electric cars"
+  },
+  {
+   "id": "technology-deep-28",
+   "group": "technology",
+   "mode": "deep",
+   "title": "3D printing and digital manufacturing"
+  },
+  {
+   "id": "technology-deep-29",
+   "group": "technology",
+   "mode": "deep",
+   "title": "The history of the personal computer"
+  },
+  {
+   "id": "technology-deep-30",
+   "group": "technology",
+   "mode": "deep",
+   "title": "Open source: how it works and why it won"
   }
  ]
 }

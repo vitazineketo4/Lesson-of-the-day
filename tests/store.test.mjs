@@ -7,8 +7,8 @@ import {
 
 const defaults = JSON.parse(readFileSync(new URL("../data/topics.json", import.meta.url)));
 
-test("default data: 8 groups, at least 20 topics per group and mode, unique ids and titles", () => {
-  assert.equal(defaults.groups.length, 8);
+test("default data: 10 groups, at least 20 topics per group and mode, unique ids and titles", () => {
+  assert.equal(defaults.groups.length, 10);
   const n = defaults.topics.length;
   assert.equal(new Set(defaults.topics.map((t) => t.id)).size, n);
   assert.equal(new Set(defaults.topics.map((t) => t.title.toLowerCase())).size, n, "duplicate titles");
@@ -87,7 +87,7 @@ test("import round-trips an export and rejects bad files", () => {
   assert.equal(fromArray.topics.length, 1);
   assert.equal(fromArray.deleted.length, defaults.topics.length);
   assert.equal(mergeDefaults(fromArray, defaults), 0, "imported list is not refilled with defaults");
-  assert.equal(fromArray.groups.length, 8);
+  assert.equal(fromArray.groups.length, 10);
 
   assert.throws(() => parseImport({}, defaults), /topics/);
   assert.throws(() => parseImport([{ title: "A", group: "zzz", mode: "deep" }], defaults), /unknown group/);
