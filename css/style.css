@@ -135,12 +135,13 @@ a { color: inherit; text-underline-offset: 4px; }
 .actions .btn-primary:disabled { opacity: 1; }
 
 /* Timer */
-.timer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 30px; margin-top: 20px; }
+.timer { --clock: 92px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 30px; margin-top: 20px; }
 .timer-display {
-  min-width: 2.35em; font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 700;
-  font-size: 92px; line-height: 1; letter-spacing: -0.015em; font-variant-numeric: lining-nums tabular-nums;
+  min-width: 2.75em; font-family: var(--serif); font-variation-settings: "opsz" 22; font-weight: 700;
+  font-size: var(--clock); line-height: 1; letter-spacing: -0.015em; font-variant-numeric: lining-nums tabular-nums;
 }
-.timer-display.is-long { font-size: 62px; min-width: 3.487em; }
+/* 1:02:03 is set smaller in a box of the same width (2.75em / .66), so nothing shifts after an hour. */
+.timer-display.is-long { font-size: calc(var(--clock) * .66); min-width: 4.167em; }
 .timer-row { display: flex; gap: 20px; }
 .timer.is-stopwatch .timer-presets, .timer.is-stopwatch .timer-track { visibility: hidden; }
 /* All three labels share one grid cell, so nothing shifts when Start / Pause / Resume swap. */
@@ -210,9 +211,7 @@ a { color: inherit; text-underline-offset: 4px; }
   .spin-view { grid-template-columns: minmax(0, 1fr) 460px; column-gap: 48px; }
   .group-list { column-gap: 24px; }
   .actions .btn { padding: 0 8px; font-size: 17px; }
-  .timer { column-gap: 20px; }
-  .timer-display { font-size: 76px; }
-  .timer-display.is-long { font-size: 51px; }
+  .timer { --clock: 76px; column-gap: 20px; }
   .timer-row { gap: 14px; }
 }
 
@@ -271,10 +270,9 @@ a { color: inherit; text-underline-offset: 4px; }
   .btn-sm { min-height: 44px; }
   .actions { gap: 10px; }
   .actions .btn { padding: 0 4px; font-size: 16px; }
-  .timer { margin-top: 12px; column-gap: 18px; }
-  .timer-display { font-size: 62px; }
-  .timer-display.is-long { font-size: 41px; min-width: 3.55em; }
-  .timer-row { gap: 15px; }
+  /* The clock takes what the row of presets leaves. */
+  .timer { --clock: min(62px, calc((100vw - 226px) / 2.75)); margin-top: 12px; column-gap: 16px; }
+  .timer-row { gap: 14px; }
   .timer .pick { font-size: 16px; }
 
   .toast { left: 0; right: 0; top: 0; transform: none; width: auto; max-width: none; padding: 14px var(--gutter); }
