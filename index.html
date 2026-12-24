@@ -5,81 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lesson of the Day</title>
   <meta name="description" content="Spin for a random topic to learn today: quick bites or deep dives.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/><rect y='11' width='32' height='10' fill='%23ffdc00'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <p class="brand"><a href="#" class="brand-link">Lesson of the Day</a></p>
-    <p class="tagline">one topic, one sitting</p>
-  </header>
-
   <!-- Main view -->
-  <main id="view-main" class="view">
-    <section class="controls">
-      <div class="mode-toggle" role="radiogroup" aria-label="Topic depth">
-        <button type="button" role="radio" class="mode-btn" data-mode="quick" aria-checked="true">
-          <span aria-hidden="true">☕</span><span>Quick bite</span>
-        </button>
-        <button type="button" role="radio" class="mode-btn" data-mode="deep" aria-checked="false">
-          <span aria-hidden="true">🔍</span><span>Deep dive</span>
-        </button>
+  <main id="view-main" class="spin-view">
+    <header class="main-head">
+      <p class="brand"><a href="#">Lesson of the Day</a></p>
+      <a class="edit-link" href="#edit">Edit topics</a>
+    </header>
+
+    <!-- The drum: every row is a topic. The same strip is drawn twice, grey outside the band and black inside it. -->
+    <section class="drum" id="drum" aria-label="Topic">
+      <div class="strip strip-back" data-strip aria-hidden="true"></div>
+      <div class="band">
+        <div class="band-fill" id="timer-progress"></div>
+        <div class="strip" data-strip aria-hidden="true"></div>
+        <p class="topic-meta" id="topic-meta"></p>
+      </div>
+      <h1 class="visually-hidden" id="topic" aria-live="polite">Spin for a topic</h1>
+    </section>
+
+    <section class="filters-panel" aria-label="What to spin">
+      <div class="mode-toggle" role="group" aria-label="Topic depth">
+        <button type="button" class="pick mode-btn" data-mode="quick" aria-pressed="true">Quick bite</button>
+        <button type="button" class="pick mode-btn" data-mode="deep" aria-pressed="false">Deep dive</button>
       </div>
       <p id="mode-hint" class="mode-hint"></p>
-
-      <div class="select" id="group-select">
-        <button type="button" class="select-btn" id="group-btn" aria-haspopup="listbox" aria-expanded="false">
-          <span class="select-emoji" id="group-emoji"></span>
-          <span class="select-label" id="group-label"></span>
-          <span class="select-caret" aria-hidden="true"></span>
-        </button>
-        <ul class="select-list" id="group-list" role="listbox" aria-label="Topic group" hidden></ul>
-      </div>
+      <div class="group-list" id="group-list" role="group" aria-label="Topic group"></div>
     </section>
 
-    <section class="stage" aria-live="polite">
-      <p class="stage-label" id="stage-label">Ready</p>
-      <div class="topic-box" id="topic-box"><h1 class="topic" id="topic">Spin for a topic</h1></div>
-      <p class="topic-meta" id="topic-meta"></p>
-    </section>
-
-    <section class="actions">
-      <button type="button" class="btn btn-primary" id="spin-btn">Spin</button>
-      <button type="button" class="btn btn-ghost" id="done-btn" disabled>✓ Mark as learned</button>
-      <a class="btn btn-icon" href="#edit" id="edit-link" aria-label="Edit topics" title="Edit topics">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      </a>
-    </section>
-
-    <section class="timer" aria-label="Timer and stopwatch">
-      <div class="clock-tabs" role="tablist" aria-label="Clock type">
-        <button type="button" role="tab" class="clock-tab" data-clock="timer" aria-selected="true">Timer</button>
-        <button type="button" role="tab" class="clock-tab" data-clock="stopwatch" aria-selected="false">Stopwatch</button>
+    <section class="run-panel" aria-label="Spin and timer">
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="spin-btn">Spin</button>
+        <button type="button" class="btn btn-outline" id="done-btn" disabled>Mark as learned</button>
       </div>
-      <div class="timer-presets" role="radiogroup" aria-label="Timer length">
-        <button type="button" role="radio" class="preset" data-min="4">4 min</button>
-        <button type="button" role="radio" class="preset" data-min="10">10 min</button>
-        <button type="button" role="radio" class="preset" data-min="15">15 min</button>
-      </div>
-      <div class="timer-row">
+
+      <div class="timer" id="timer" role="group" aria-label="Timer and stopwatch">
         <span class="timer-display" id="timer-display" role="timer">04:00</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="timer-start" data-state="start"><span data-label="start">Start</span><span data-label="pause">Pause</span><span data-label="resume">Resume</span></button>
-        <button type="button" class="btn btn-ghost btn-sm" id="timer-reset">Reset</button>
+        <div class="timer-rows">
+          <div class="timer-row">
+            <button type="button" class="pick clock-tab" data-clock="timer" aria-pressed="true">Timer</button>
+            <button type="button" class="pick clock-tab" data-clock="stopwatch" aria-pressed="false">Stopwatch</button>
+          </div>
+          <div class="timer-row timer-presets">
+            <button type="button" class="pick preset" data-min="4">4 min</button>
+            <button type="button" class="pick preset" data-min="10">10 min</button>
+            <button type="button" class="pick preset" data-min="15">15 min</button>
+          </div>
+          <div class="timer-row">
+            <button type="button" class="pick timer-start" id="timer-start" data-state="start"><span data-label="start">Start</span><span data-label="pause">Pause</span><span data-label="resume">Resume</span></button>
+            <button type="button" class="pick" id="timer-reset">Reset</button>
+          </div>
+        </div>
       </div>
-      <div class="timer-bar" aria-hidden="true"><span id="timer-progress"></span></div>
     </section>
   </main>
 
   <!-- Editor view -->
-  <main id="view-edit" class="view" hidden>
+  <main id="view-edit" hidden>
+    <header class="editor-top">
+      <p class="brand"><a href="#">Lesson of the Day</a></p>
+      <a class="edit-link" href="#">Back to spinning</a>
+    </header>
     <div class="editor">
       <div class="editor-head">
-        <a href="#" class="btn btn-ghost btn-sm">← Back</a>
         <h2>Edit topics</h2>
         <p class="editor-stats" id="editor-stats"></p>
       </div>
@@ -113,11 +107,11 @@
       <p class="empty" id="list-empty" hidden>No topics match these filters.</p>
 
       <div class="editor-foot">
-        <button type="button" class="btn btn-ghost btn-sm" id="export-btn">Export JSON</button>
-        <label class="btn btn-ghost btn-sm file-btn">Import JSON
+        <button type="button" class="btn btn-outline btn-sm" id="export-btn">Export JSON</button>
+        <label class="btn btn-outline btn-sm file-btn">Import JSON
           <input type="file" id="import-input" accept="application/json,.json" hidden>
         </label>
-        <button type="button" class="btn btn-ghost btn-sm danger" id="reset-btn">Reset to defaults</button>
+        <button type="button" class="btn btn-outline btn-sm danger" id="reset-btn">Reset to defaults</button>
       </div>
     </div>
   </main>

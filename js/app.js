@@ -6,8 +6,8 @@ const DATA_KEY = "lotd.data.v1";
 const PREFS_KEY = "lotd.prefs.v1";
 
 const MODE_INFO = {
-  quick: { label: "Quick bite", hint: "5–15 minutes. One idea you can grasp in a single sitting." },
-  deep: { label: "Deep dive", hint: "An evening or more. Read, take notes, go down the rabbit hole." },
+  quick: { label: "Quick bite", time: "5–15 minutes", hint: "5–15 minutes. One idea you can grasp in a single sitting." },
+  deep: { label: "Deep dive", time: "an evening or more", hint: "An evening or more. Read, take notes, go down the rabbit hole." },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -60,86 +60,161 @@ function toast(msg) {
 
 function renderMode() {
   document.querySelectorAll(".mode-btn").forEach((b) => {
-    b.setAttribute("aria-checked", String(b.dataset.mode === prefs.mode));
+    b.setAttribute("aria-pressed", String(b.dataset.mode === prefs.mode));
   });
   $("mode-hint").textContent = MODE_INFO[prefs.mode].hint;
 }
 
-function groupOptions() {
-  return [{ id: RANDOM, name: "Random", emoji: "🎲" }, ...state.groups];
-}
-
-function renderGroup() {
+function renderGroups() {
   if (prefs.group !== RANDOM && !groupById(prefs.group)) prefs.group = RANDOM;
-  const g = groupOptions().find((x) => x.id === prefs.group);
-  $("group-emoji").textContent = g.emoji;
-  $("group-label").textContent = g.id === RANDOM ? "Random (all groups)" : g.name;
-
-  const list = $("group-list");
-  list.replaceChildren(
-    ...groupOptions().map((opt) => {
-      const left = pool(state, prefs.mode, opt.id).length;
-      const li = el("li", { role: "option", tabIndex: -1 },
-        el("span", { textContent: opt.emoji }),
-        el("span", { textContent: opt.id === RANDOM ? "Random (all groups)" : opt.name }),
-        el("span", { className: "count", textContent: String(left) }));
-      li.dataset.id = opt.id;
-      li.setAttribute("aria-selected", String(opt.id === prefs.group));
-      return li;
-    })
-  );
+  const focused = document.activeElement?.closest?.("#group-list button")?.dataset.id;
+  const options = [{ id: RANDOM, name: "All groups" }, ...state.groups];
+  $("group-list").replaceChildren(...options.map((opt) => {
+    const b = el("button", { type: "button", className: "pick group" },
+      el("span", { textContent: opt.name }),
+      el("span", { className: "count", textContent: String(pool(state, prefs.mode, opt.id).length) }));
+    b.dataset.id = opt.id;
+    b.setAttribute("aria-pressed", String(opt.id === prefs.group));
+    return b;
+  }));
+  if (focused) $("group-list").querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
 }
 
-/** Set the big title and shrink it until it fits the fixed two-line box. */
-function setTopicText(text) {
-  const topicEl = $("topic");
-  topicEl.textContent = text;
-  topicEl.style.fontSize = "";
-  const box = $("topic-box");
-  let size = parseFloat(getComputedStyle(topicEl).fontSize);
-  while (topicEl.offsetHeight > box.clientHeight && size > 18) {
-    size -= 2;
-    topicEl.style.fontSize = `${size}px`;
-  }
+/** On phones the groups are one scrolling row: bring the selected one into view. */
+function revealGroup() {
+  const list = $("group-list");
+  const b = list.querySelector('[aria-pressed="true"]');
+  if (b && list.scrollWidth > list.clientWidth) list.scrollLeft = b.offsetLeft - list.offsetLeft - 18;
 }
 
 function currentTopic() {
   return state.topics.find((t) => t.id === prefs.currentId) || null;
 }
 
-function renderStage() {
-  if (spinning) return; // the spin owns the stage until it stops, then renders the result
+/** The current topic, if it belongs to the chosen depth and group. */
+function shownTopic() {
   const t = currentTopic();
-  const fits = t && t.mode === prefs.mode && (prefs.group === RANDOM || t.group === prefs.group);
-  const topicEl = $("topic");
+  return t && t.mode === prefs.mode && (prefs.group === RANDOM || t.group === prefs.group) ? t : null;
+}
+
+/* ---------- drum ---------- */
+
+const SIDE = 4; // rows kept above and below the band
+const SPIN_ROWS = 24; // topics that pass through the band in one spin
+const SPIN_MS = 3000;
+
+let rows = []; // titles on the strip, top to bottom
+let position = SIDE; // which row is in the band; fractional while spinning
+
+/** Random titles to go on the strip after `before`. A title never repeats among rows visible together, if there are enough. */
+function sample(topics, count, before = []) {
+  if (!topics.length) return Array(count).fill("");
+  const out = [...before];
+  for (let i = 0; i < count; i += 1) {
+    const recent = new Set(out.slice(-SIDE * 2));
+    const fresh = topics.filter((t) => !recent.has(t.title));
+    const from = fresh.length ? fresh : topics;
+    out.push(from[Math.floor(Math.random() * from.length)].title);
+  }
+  return out.slice(before.length);
+}
+
+/** Largest type size at which each title fits its row: one big line, or two lines for long titles. */
+function fitRows() {
+  const strips = document.querySelectorAll("[data-strip]");
+  const first = strips[0].children;
+  if (!first.length || !first[0].clientHeight) return;
+  const style = getComputedStyle(first[0]);
+  const width = first[0].clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const height = first[0].clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const max = Math.min(92, Math.floor(height / 1.04)); // 1.04 is the line height
+  const spans = [...first].map((row) => row.firstElementChild);
+  spans.forEach((span) => {
+    span.style.fontSize = `${max}px`;
+    span.style.whiteSpace = "nowrap";
+  });
+  const natural = spans.map((span) => span.offsetWidth);
+  const sizes = natural.map((w) => Math.min(max, Math.floor((max * (width - 1)) / (w || 1))));
+  const twoLines = Math.floor(height / 2 / 1.04);
+  spans.forEach((span, i) => {
+    if (sizes[i] >= twoLines) { span.style.fontSize = `${sizes[i]}px`; return; }
+    span.style.whiteSpace = "";
+    let size = twoLines;
+    span.style.fontSize = `${size}px`;
+    while (size > 12 && (span.offsetHeight > height || span.scrollWidth > width)) {
+      size -= 1;
+      span.style.fontSize = `${size}px`;
+    }
+    sizes[i] = size;
+  });
+  [...strips].slice(1).forEach((strip) => [...strip.children].forEach((row, i) => {
+    row.firstElementChild.style.fontSize = `${sizes[i]}px`;
+    row.firstElementChild.style.whiteSpace = spans[i].style.whiteSpace;
+  }));
+}
+
+function moveDrum(to) {
+  position = to;
+  document.querySelectorAll("[data-strip]").forEach((strip) => {
+    strip.style.transform = `translateY(calc(var(--row) * ${-to}))`;
+  });
+}
+
+function setRows(titles, at) {
+  rows = titles;
+  document.querySelectorAll("[data-strip]").forEach((strip) => {
+    strip.replaceChildren(...titles.map((t) => el("div", { className: "row" }, el("span", { textContent: t }))));
+  });
+  moveDrum(at);
+  fitRows();
+}
+
+/** Put a title in the band. Neighbours are topics from the same selection, unless `keep` leaves them as they are. */
+function showInBand(title, topics, keep) {
+  if (keep && rows[position] === title) return;
+  const around = sample(topics.filter((t) => t.title !== title), SIDE * 2);
+  setRows([...around.slice(0, SIDE), title, ...around.slice(SIDE)], SIDE);
+}
+
+/** `keep` leaves the neighbouring rows alone when the topic in the band stays the same. */
+function renderStage(keep = false) {
+  if (spinning) return; // the spin owns the drum until it stops, then renders the result
+  const t = shownTopic();
+  const topics = pool(state, prefs.mode, prefs.group);
   const meta = $("topic-meta");
-  topicEl.classList.remove("done");
-  meta.replaceChildren();
+  let title;
+  $("drum").classList.toggle("is-done", Boolean(t?.done));
+  $("done-btn").disabled = !t || t.done;
+  $("done-btn").textContent = t?.done ? "Learned" : "Mark as learned";
 
-  if (fits) {
-    $("stage-label").textContent = t.done ? "Learned" : "Today's lesson";
-    setTopicText(t.title);
-    topicEl.classList.toggle("done", t.done);
-    const g = groupById(t.group);
-    meta.textContent = `${g ? `${g.emoji} ${g.name}` : t.group} · ${MODE_INFO[t.mode].label}`;
-    $("done-btn").disabled = t.done;
-    return;
-  }
-
-  $("done-btn").disabled = true;
-  if (pool(state, prefs.mode, prefs.group).length === 0) {
-    $("stage-label").textContent = "All done";
-    setTopicText("You've learned everything here 🎉");
-    meta.append("Pick another group or ", el("a", { href: "#edit", textContent: "edit topics" }), ".");
+  if (t) {
+    title = t.title;
+    meta.textContent = `${groupById(t.group)?.name ?? t.group}, ${MODE_INFO[t.mode].time}`;
+  } else if (topics.length === 0) {
+    title = "All learned here";
+    meta.replaceChildren("Pick another group or ", el("a", { href: "#edit", textContent: "edit topics" }), ".");
   } else {
-    $("stage-label").textContent = "Ready";
-    setTopicText("Spin for a topic");
+    title = "Spin for a topic";
+    meta.textContent = `${topics.length} ${topics.length === 1 ? "topic" : "topics"} on the drum`;
   }
+  $("topic").textContent = title;
+  showInBand(title, topics, keep);
 }
 
 function renderMain() {
   renderMode();
-  renderGroup();
+  renderGroups();
+  renderStage();
+  revealGroup();
+}
+
+/** Changing the depth or group only changes which topics are on the drum. It never spins by itself. */
+function choose(patch) {
+  if (spinning) return;
+  Object.assign(prefs, patch);
+  savePrefs();
+  renderMode();
+  renderGroups();
   renderStage();
 }
 
@@ -153,84 +228,61 @@ function spin() {
     renderStage();
     return;
   }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finish = () => {
     spinning = false;
-    $("topic").classList.remove("spinning");
+    document.body.classList.remove("is-spinning");
     $("spin-btn").disabled = false;
     prefs.currentId = final.id;
     savePrefs();
-    renderStage();
+    renderStage(true);
     landSound();
   };
   const candidates = pool(state, prefs.mode, prefs.group);
-  if (reduce || candidates.length < 2) return finish();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || candidates.length < 2) return finish();
 
   spinning = true;
+  document.body.classList.add("is-spinning");
+  $("drum").classList.remove("is-done"); // the previous topic may have been learned
   $("spin-btn").disabled = true;
   $("done-btn").disabled = true;
-  $("stage-label").textContent = "Spinning…";
-  $("topic-meta").textContent = "";
-  $("topic").classList.remove("done"); // the previous topic may have been learned
-  $("topic").classList.add("spinning");
-  let step = 0;
-  const steps = 14;
-  const tick = () => {
-    if (step >= steps) return finish();
-    const t = candidates[Math.floor(Math.random() * candidates.length)];
-    setTopicText(t.title);
-    tickSound();
-    step += 1;
-    setTimeout(tick, 40 + step * step * 1.6);
+
+  // Start from the rows on screen, run past random topics and stop on the picked one.
+  const others = candidates.filter((t) => t.id !== final.id);
+  const visible = rows.slice(position - SIDE, position + SIDE + 1);
+  const end = SIDE + SPIN_ROWS;
+  const strip = [...visible, ...sample(others, end - visible.length, visible), final.title];
+  strip.push(...sample(others, SIDE, strip));
+  setRows(strip, SIDE);
+
+  const startedAt = performance.now();
+  let passed = SIDE;
+  let lastTick = 0;
+  const frame = (now) => {
+    const p = Math.min(1, Math.max(0, (now - startedAt) / SPIN_MS));
+    moveDrum(SIDE + SPIN_ROWS * (1 - (1 - p) ** 3));
+    const inBand = Math.round(position);
+    if (inBand !== passed) {
+      passed = inBand;
+      // The first rows fly by faster than separate clicks can be heard.
+      if (now - lastTick > 55) { tickSound(); lastTick = now; }
+    }
+    if (p < 1) requestAnimationFrame(frame);
+    else {
+      setRows(rows.slice(end - SIDE, end + SIDE + 1), SIDE);
+      finish();
+    }
   };
-  tick();
+  requestAnimationFrame(frame);
 }
 
 function markDone() {
-  const t = currentTopic();
-  if (!t) return;
+  const t = shownTopic();
+  if (!t || spinning) return;
   updateTopic(state, t.id, { done: true });
   save();
-  renderMain();
+  renderGroups();
+  renderStage(true);
   toast(`"${t.title}" marked as learned. It won't come up again.`);
-}
-
-/* ---------- group dropdown ---------- */
-
-function openList(open) {
-  $("group-list").hidden = !open;
-  $("group-btn").setAttribute("aria-expanded", String(open));
-  if (open) {
-    const sel = $("group-list").querySelector('[aria-selected="true"]');
-    (sel || $("group-list").firstElementChild)?.focus();
-  }
-}
-
-function chooseGroup(id) {
-  prefs.group = id;
-  savePrefs();
-  openList(false);
-  renderMain();
-  $("group-btn").focus();
-}
-
-function bindGroupSelect() {
-  $("group-btn").addEventListener("click", () => openList($("group-list").hidden));
-  $("group-list").addEventListener("click", (e) => {
-    const li = e.target.closest("li");
-    if (li) chooseGroup(li.dataset.id);
-  });
-  $("group-list").addEventListener("keydown", (e) => {
-    const items = [...$("group-list").children];
-    const i = items.indexOf(document.activeElement);
-    if (e.key === "ArrowDown") { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (items[i]) chooseGroup(items[i].dataset.id); }
-    if (e.key === "Escape") { openList(false); $("group-btn").focus(); }
-  });
-  document.addEventListener("click", (e) => {
-    if (!$("group-select").contains(e.target)) openList(false);
-  });
 }
 
 /* ---------- timer & stopwatch ---------- */
@@ -262,13 +314,13 @@ const stopwatchElapsed = () => stopwatch.elapsed + (stopwatch.running ? Date.now
 
 function renderClock() {
   const isTimer = prefs.clock !== "stopwatch";
-  const box = $("timer-display").closest(".timer");
+  const box = $("timer");
   box.classList.toggle("is-stopwatch", !isTimer);
   document.querySelectorAll(".clock-tab").forEach((b) => {
-    b.setAttribute("aria-selected", String(b.dataset.clock === prefs.clock));
+    b.setAttribute("aria-pressed", String(b.dataset.clock === prefs.clock));
   });
   document.querySelectorAll(".preset").forEach((b) => {
-    b.setAttribute("aria-checked", String(Number(b.dataset.min) === prefs.minutes));
+    b.setAttribute("aria-pressed", String(Number(b.dataset.min) === prefs.minutes));
     b.disabled = timer.running;
   });
 
@@ -277,12 +329,15 @@ function renderClock() {
   const elapsed = stopwatchElapsed();
   if (isTimer) {
     $("timer-display").textContent = fmt(Math.ceil(left / 1000));
-    $("timer-progress").style.width = `${(1 - left / total) * 100}%`;
+    $("timer-progress").style.transform = `scaleX(${Math.max(0, left / total)})`; // the band drains as time runs
     $("timer-start").dataset.state = timer.running ? "pause" : left < total && left > 0 ? "resume" : "start";
   } else {
+    $("timer-progress").style.transform = "";
     $("timer-display").textContent = fmt(Math.floor(elapsed / 1000));
     $("timer-start").dataset.state = stopwatch.running ? "pause" : elapsed > 0 ? "resume" : "start";
   }
+
+  $("timer-display").classList.toggle("is-long", $("timer-display").textContent.length > 5); // 1:02:03
 
   // Show whichever clock is running in the tab title, the selected one first.
   if (isTimer && timer.running) document.title = `${fmtShort(Math.ceil(left / 1000))} · Lesson of the Day`;
@@ -344,7 +399,7 @@ function tick() {
   if (timer.running && timer.endAt - Date.now() <= 0) {
     timer.running = false;
     timer.remaining = 0;
-    $("timer-display").closest(".timer").classList.add("finished");
+    $("timer").classList.add("finished");
     chime();
     toast("Time's up!");
     syncInterval();
@@ -383,7 +438,7 @@ function startPause() {
       timer.running = false;
     } else {
       if (timer.remaining <= 0) timer.remaining = prefs.minutes * 60000;
-      $("timer-display").closest(".timer").classList.remove("finished");
+      $("timer").classList.remove("finished");
       timer.endAt = Date.now() + timer.remaining;
       timer.running = true;
     }
@@ -395,7 +450,7 @@ function startPause() {
 function resetTimer() {
   timer.running = false;
   timer.remaining = prefs.minutes * 60000;
-  $("timer-display").closest(".timer").classList.remove("finished");
+  $("timer").classList.remove("finished");
 }
 
 function reset() {
@@ -433,7 +488,7 @@ function fillGroupSelect(select, withAll) {
   const prev = select.value;
   select.replaceChildren(
     ...(withAll ? [el("option", { value: "all", textContent: "All groups" })] : []),
-    ...state.groups.map((g) => el("option", { value: g.id, textContent: `${g.emoji} ${g.name}` }))
+    ...state.groups.map((g) => el("option", { value: g.id, textContent: g.name }))
   );
   if ([...select.options].some((o) => o.value === prev)) select.value = prev;
 }
@@ -482,7 +537,7 @@ function topicRow(t) {
 
   const toggle = el("button", {
     type: "button", className: "row-btn",
-    textContent: t.done ? "↺ Restore" : "✓ Mark learned",
+    textContent: t.done ? "Restore" : "Mark learned",
     title: t.done ? "Put back into rotation" : "Mark as learned",
   });
   toggle.addEventListener("click", () => {
@@ -503,7 +558,7 @@ function topicRow(t) {
   li.append(
     title,
     ...(t.done ? [el("span", { className: "badge learned", textContent: "Learned" })] : []),
-    el("span", { className: "badge", textContent: `${g ? g.emoji : ""} ${MODE_INFO[t.mode].label}` }),
+    el("span", { className: "badge", textContent: `${g ? g.name : t.group}, ${MODE_INFO[t.mode].label.toLowerCase()}` }),
     toggle,
     del,
   );
@@ -594,27 +649,26 @@ async function init() {
   if (!["timer", "stopwatch"].includes(prefs.clock)) prefs.clock = "timer";
   timer.remaining = prefs.minutes * 60000;
 
-  document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => {
-    prefs.mode = b.dataset.mode;
-    savePrefs();
-    renderMain();
-  }));
+  document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => choose({ mode: b.dataset.mode })));
+  $("group-list").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) choose({ group: b.dataset.id });
+  });
   $("spin-btn").addEventListener("click", spin);
   $("done-btn").addEventListener("click", markDone);
-  bindGroupSelect();
   bindClock();
   bindEditor();
 
   window.addEventListener("hashchange", route);
-  const refit = () => setTopicText($("topic").textContent);
-  window.addEventListener("resize", refit);
-  document.fonts?.ready.then(refit);
+  window.addEventListener("resize", fitRows);
+  document.fonts?.ready.then(fitRows);
   renderClock();
   route();
 }
 
 init().catch((err) => {
   console.error(err);
-  setTopicText("Couldn't load topics");
+  $("topic").textContent = "Couldn't load topics";
+  setRows(["Couldn't load topics"], 0);
   $("topic-meta").textContent = "Open the site through a web server (not as a local file).";
 });
