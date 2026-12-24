@@ -52,7 +52,12 @@ The workflow in `.github/workflows/pages.yml` runs tests and publishes the site 
 
 One-time setup: in the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. After the next push to `main` the site is at `https://<user>.github.io/<repo>/`.
 
-The same workflow also publishes the new "wheel" design from the `claude/wheel-design` branch at `https://<user>.github.io/<repo>/wheel/`. After a push to that branch, run the workflow on `main` by hand (**Actions → Deploy to GitHub Pages → Run workflow**). Both versions keep topics and learned marks in the same browser storage, so progress is shared between them.
+The same workflow also publishes two other designs, each from its own branch:
+
+- "wheel", from `claude/wheel-design`, at `https://<user>.github.io/<repo>/wheel/`
+- "drum", from `claude/project-thread-mczmzh`, at `https://<user>.github.io/<repo>/drum/`
+
+After a push to one of those branches, run the workflow on `main` by hand (**Actions → Deploy to GitHub Pages → Run workflow**). All versions keep topics and learned marks in the same browser storage, so progress is shared between them.
 
 ## Deploy to your own VPS (nginx)
 

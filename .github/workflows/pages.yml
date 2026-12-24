@@ -46,19 +46,23 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html css js data _site/
-      # The new design is served next to the current one, at <site>/wheel/, straight from its branch.
-      # After a push to that branch, run this workflow on main by hand to publish it.
-      - name: Add the wheel version
+      # Other designs are served next to the current one, at <site>/<folder>/, straight from their branches.
+      # After a push to one of those branches, run this workflow on main by hand to publish it.
+      - name: Add the other designs
         env:
-          BRANCH: claude/wheel-design
           REPO: ${{ github.repository }}
         run: |
-          if git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" "$RUNNER_TEMP/wheel"; then
-            mkdir _site/wheel
-            (cd "$RUNNER_TEMP/wheel" && cp -r index.html css js data "$GITHUB_WORKSPACE/_site/wheel/")
-          else
-            echo "::warning::Branch $BRANCH was not found, so only the main version is published."
-          fi
+          add_design() {
+            local folder=$1 branch=$2
+            if git clone --depth 1 --branch "$branch" "https://github.com/$REPO.git" "$RUNNER_TEMP/$folder"; then
+              mkdir "_site/$folder"
+              (cd "$RUNNER_TEMP/$folder" && cp -r index.html css js data "$GITHUB_WORKSPACE/_site/$folder/")
+            else
+              echo "::warning::Branch $branch was not found, so /$folder/ is not published."
+            fi
+          }
+          add_design wheel claude/wheel-design
+          add_design drum claude/project-thread-mczmzh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
