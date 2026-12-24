@@ -46,6 +46,19 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html css js data _site/
+      # The new design is served next to the current one, at <site>/wheel/, straight from its branch.
+      # After a push to that branch, run this workflow on main by hand to publish it.
+      - name: Add the wheel version
+        env:
+          BRANCH: claude/wheel-design
+          REPO: ${{ github.repository }}
+        run: |
+          if git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" "$RUNNER_TEMP/wheel"; then
+            mkdir _site/wheel
+            (cd "$RUNNER_TEMP/wheel" && cp -r index.html css js data "$GITHUB_WORKSPACE/_site/wheel/")
+          else
+            echo "::warning::Branch $BRANCH was not found, so only the main version is published."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
