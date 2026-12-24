@@ -63,6 +63,7 @@ jobs:
           }
           add_design wheel claude/wheel-design
           add_design drum claude/project-thread-mczmzh
+          add_design calendar claude/calendar-design
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
